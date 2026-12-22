@@ -58,7 +58,7 @@ theorem inKernel_of_mem_rowSpan_compl {H : Matrix (Fin n) (Fin n) ℝ} (hH : IsO
       rintro rfl
       exact (Finset.mem_compl.mp hb) ha
     change H b ⬝ᵥ H a = 0
-    rw [row_dotProduct_row hH, if_neg hba]
+    rw [row_dotProduct_row hH, ite_eq_right hba]
   change H a ⬝ᵥ h = 0
   rw [dotProduct_comm]
   exact dotProduct_eq_zero_of_mem_rowSpan hh hker
@@ -254,11 +254,11 @@ theorem exists_interp_of_gap (hH : IsOrthogonalMatrix H) {c : ℝ} (hc : 0 < c)
   have hxS : ∀ i, i ∉ S → x i = 0 := by
     intro i hi
     rw [← hMc x i hi, hx]
-    exact if_neg hi
+    exact ite_eq_right hi
   have hPS : ∀ i ∈ S, P x i = g i := by
     intro i hi
     rw [← hMS x i hi, hx]
-    exact if_pos hi
+    exact ite_eq_left hi
   refine ⟨P x, hPmem x, hPS, ?_⟩
   have hE : ∑ i, P x i ^ 2 = P x ⬝ᵥ x := by
     have h1 : P x ⬝ᵥ P x = P x ⬝ᵥ x := by
