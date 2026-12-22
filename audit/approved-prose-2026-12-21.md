@@ -39,3 +39,21 @@ jeff-kline/hadamard-cosine-sampling-universality
 > Theorem C raises a natural question: when finitely many rows keep a nonvanishing cosine with the signs, are the thresholds determined by those cosines, perhaps together with the frequencies of the joint sign patterns? Theorem D answers no, already for two rows. In a single Hadamard matrix it gives two sign prescriptions that agree in both exceptional cosines, in every joint sign-pattern frequency and in the signed support masses, yet have different thresholds. Between the two thresholds, one prescription is recovered with probability tending to one whenever both distinguished rows are measured, while the other fails with probability tending to one even when all three named rows are measured. The difference lies in the product of the two exceptional rows: multiplying by it permutes the rows of $H$ in one case and spreads each remaining base row almost evenly over the base rows in the other. Beyond one exceptional row, recovery therefore depends on how the rows of the matrix multiply, not only on how the signs correlate with them. The gap between the thresholds is of order $r^8$, small but nonzero, and inside it the outcome is all or nothing. The precise statement is Theorem 11.1.
 
 Pending the cold claims check of the introduction pass ("spreads almost evenly" vs the O(m^{-1/2}) bound; the conditional limits of Theorem 11.1).
+
+## Approved 22 December 2026: introduction pass (author: "approved, apply all five")
+
+1. Hypotheses paragraph with the (S) display before Theorem A; Section 2 points back.
+2. Computations paragraph before Theorem B; Theorem B(i) says "every fixed computation"; Section 4.3 points back.
+3. Theorem D opens with its conclusion ("The two exceptional row correlations, the joint sign-pattern frequencies and the signed support masses do not determine the basis-pursuit thresholds. Precisely, ...").
+4. The Theorem D paragraph approved above.
+5. Numbered questions (Q1)–(Q3) (DSL p. 42 twice, survey p. 30), first paragraph split after the Donoho–Tanner sentences; "the survey's question" becomes "(Q3)".
+Wording as shown to the author in the session on 22 December 2026 (copy in the coordinator's draft).
+
+## Approved 22 December 2026: fixes from claims check 4 (author: "apply as written")
+
+1. "even when all three named rows are measured" -> "even when the distinguished rows of both prescriptions, three rows in all, are measured".
+2. "the results allow" -> "Theorems A and B allow".
+3. "recovery therefore depends on how the rows of the matrix multiply, not only on how the signs correlate with them" -> "the correlations therefore do not fix recovery; in this example the difference comes from how the rows of the matrix multiply".
+4. "spreads each remaining base row almost evenly over the base rows" -> "gives each remaining base row correlations of order $m^{-1/2}$ with every base row".
+5. "(Q3) Maleki et al., for semi-random designs," -> "(Q3) Maleki et al., in a 2026 survey, for semi-random designs,".
+Coordinator correction to item 4, reported to the author: $m^{-1/2}$ -> $n^{-1/2}$, because in Section 1 $m$ is the number of measured rows; here $n=2m$ with $m$ the base order of Section 11, so the bound is the same.
