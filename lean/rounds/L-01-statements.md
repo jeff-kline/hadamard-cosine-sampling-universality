@@ -14,8 +14,10 @@
 | `sufficiency_of_inputs` | §7.3, "Above d" |
 | `failure_below_of_input` | §7.3, "Below d" |
 
-`RepairInput` differs from the round brief: the brief quantifies over all `ρ, λ, β` in `(0,1)`, and this
-file adds `ρ < λ`. Without it the statement fails for generic transforms: with far fewer rows than support
-points the only row-space vector vanishing on `S` is `0`, so a residual concentrated on one coordinate
-cannot be repaired. The paper's Lemma 6.1 assumes `ρ < b`. The added restriction weakens the hypothesis,
-so the conditional theorem is stronger.
+## Accepted change to `RepairInput`
+
+The round brief quantified over all `ρ, λ, β` in `(0,1)`. The coordinator accepted the added restriction
+`ρ < λ`. Without it the statement fails for generic transforms: with far fewer rows than support points the
+only row-space vector vanishing on `S` is `0`, so a residual concentrated on one coordinate cannot be
+repaired. The paper's Lemma 6.1 assumes `0 < ρ < b < 1`. The restriction weakens the hypothesis, so the
+conditional theorem is stronger.

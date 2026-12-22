@@ -26,3 +26,4 @@ public import SamplingBP.L4.Defs
 public import SamplingBP.L4.Statements
 public import SamplingBP.L4.Theorems
 public import SamplingBP.L4.Deterministic
+public import SamplingBP.L4.Chain

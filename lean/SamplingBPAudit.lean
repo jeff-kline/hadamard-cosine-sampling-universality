@@ -115,3 +115,5 @@ import SamplingBP
 #print axioms SamplingBP.success_mono
 #print axioms SamplingBP.Delta_ge
 #print axioms SamplingBP.L4.sum_union_rateWeight
+#print axioms SamplingBP.sufficiency_of_inputs
+#print axioms SamplingBP.failure_below_of_input
