@@ -263,3 +263,7 @@ This pass applies audit/reports/claims-check-3.md (verdict FIXES-NEEDED, one mus
 - P5-2: the Wang–Zhong–Fan entry bound now reads "and all large n", following their (2.8).
 - Not changed: the approved abstract and the README introduction keep "prediction error". The theorem itself says "in-sample prediction error". Changing the abstract is the author's decision.
 - Pass 6 (claims-check-3, one must-fix in README row 4): README row 4 now carries the i.i.d.-signal and Gaussian-noise hypotheses of Theorem B(ii); WZF "for all large n". pdf ec87ea9f2156d361.
+
+## Pass 7 (coordinator, 21 Dec 2026)
+
+The author approved "in-sample prediction error" in the abstract. Applied to the paper abstract, the README introduction and the approved-prose record.

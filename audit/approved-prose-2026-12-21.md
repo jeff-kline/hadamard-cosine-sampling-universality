@@ -18,7 +18,7 @@ Geometrically, the largest absolute cosine between the prescribed sign vector an
 
 For Hadamard matrices, suppose instead that one absolute cosine tends to $r>0$ while the largest of the others tends to zero. Then the transition splits into two explicit thresholds, one below and one above the Gaussian threshold. Between them, recovery succeeds with high probability precisely when that row is measured. With two exceptional rows, even their cosines and joint sign-pattern frequencies need not determine the thresholds, as we show with two sign prescriptions on the same matrix.
 
-The same criterion characterizes agreement with uniformly rotated projections for classes of fixed-length iterative algorithms and strongly convex regression problems. We also establish agreement for the LASSO's optimal value and prediction error.
+The same criterion characterizes agreement with uniformly rotated projections for classes of fixed-length iterative algorithms and strongly convex regression problems. We also establish agreement for the LASSO's optimal value and in-sample prediction error.
 
 ## Placement rules
 
@@ -29,3 +29,7 @@ The same criterion characterizes agreement with uniformly rotated projections fo
 ## Repository name: APPROVED by the author, 21 December 2026
 
 jeff-kline/hadamard-cosine-sampling-universality
+
+## Abstract amendment — APPROVED by the author, 21 December 2026
+
+"prediction error" → "in-sample prediction error" in the last sentence of the abstract (and the README introduction), matching Theorem B(ii). Applied above.
