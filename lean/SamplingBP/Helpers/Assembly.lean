@@ -83,7 +83,8 @@ theorem failure_fixed_eventually (A : TransformSeq) (hbound : OmittedRowBound A)
     refine Finset.sum_eq_zero fun T _ => ?_
     split_ifs with h
     · unfold fixedCountWeight
-      refine if_neg fun hT => ?_
+      refine ite_eq_right fun hT => ?_
+      change c ^ 2 * (A.n j) ≤ 4 * ((A.n j : ℝ) - T.card) at h
       rw [hT] at h
       linarith
     · rfl
@@ -123,11 +124,13 @@ theorem failure_bernoulli_eventually (A : TransformSeq) (hbound : OmittedRowBoun
       fun T hT => ?_) (le_trans (hcheb _ _ _ hqI ht) ?_)
     · have h1 : (A.n j : ℝ) * (1 - q j) ≤ (A.n j) * (c ^ 2 / 6) :=
         mul_le_mul_of_nonneg_left (by linarith) hn.le
+      change c ^ 2 * (A.n j) ≤ 4 * ((A.n j : ℝ) - T.card) at hT
+      change (A.n j : ℝ) * c ^ 2 / 12 ≤ |(T.card : ℝ) - (A.n j) * q j|
       rw [abs_sub_comm]
       refine le_trans ?_ (le_abs_self _)
       linarith
-    · have hqq : q j * (1 - q j) ≤ 1 :=
-        mul_le_one₀ hqI.2 (sub_nonneg.mpr hqI.2) (by linarith [hqI.1])
+    · have hqq : q j * (1 - q j) ≤ 1 := by
+        nlinarith [hqI.1, hqI.2]
       have h1 : (A.n j : ℝ) * q j * (1 - q j) ≤ A.n j := by
         rw [mul_assoc]
         exact mul_le_of_le_one_right hn.le hqq

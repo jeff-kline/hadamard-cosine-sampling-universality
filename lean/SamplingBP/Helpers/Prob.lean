@@ -18,8 +18,8 @@ theorem prob_mono {w : Finset (Fin n) → ℝ} (hw : ∀ T, 0 ≤ w T) {E F : Fi
   unfold prob
   refine Finset.sum_le_sum fun T _ => ?_
   by_cases hE : E T
-  · rw [if_pos hE, if_pos (h T hE)]
-  · rw [if_neg hE]
+  · rw [ite_eq_left hE, ite_eq_left (h T hE)]
+  · rw [ite_eq_right hE]
     split_ifs
     exacts [hw T, le_rfl]
 
@@ -58,7 +58,7 @@ theorem prob₂_le_add (hR0 : ∀ T, 0 ≤ wR T) (hS0 : ∀ T, 0 ≤ wS T) (hR1 
   · rcases h R S hE with hA | hB
     · by_cases hB : B S <;> simp [hA, hB, hE, hw]
     · by_cases hA : A R <;> simp [hA, hB, hE, hw]
-  · by_cases hA : A R <;> by_cases hB : B S <;> simp [hA, hB, hE, hw, add_nonneg]
+  · by_cases hA : A R <;> by_cases hB : B S <;> simp [hA, hB, hE, hw]
 
 theorem prob₂_add_le_one (hR0 : ∀ T, 0 ≤ wR T) (hS0 : ∀ T, 0 ≤ wS T) (hR1 : ∑ T, wR T = 1)
     (hS1 : ∑ T, wS T = 1) {E F : Finset (Fin n) → Finset (Fin n) → Prop}

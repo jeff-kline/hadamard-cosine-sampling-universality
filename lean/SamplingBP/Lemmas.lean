@@ -29,7 +29,7 @@ theorem derivD_le_l1_add_sub {σ a : Fin n → ℝ} {S : Finset (Fin n)} (hσ : 
   rw [← Finset.sum_sub_distrib, ← Finset.sum_add_sum_compl S
     (fun i => |(signedTarget σ a S + h) i| - |signedTarget σ a S i|)]
   refine add_le_add (Finset.sum_le_sum fun i hi => ?_) (Finset.sum_le_sum fun i hi => ?_)
-  · have hx : signedTarget σ a S i = σ i * a i := if_pos hi
+  · have hx : signedTarget σ a S i = σ i * a i := ite_eq_left hi
     have hσ1 := Obstruction.abs_eq_one_of_sq (hσ i)
     rw [Pi.add_apply, hx, abs_mul, hσ1, one_mul, abs_of_pos (ha i hi)]
     have h1 := le_abs_self (σ i * (σ i * a i + h i))
@@ -37,7 +37,7 @@ theorem derivD_le_l1_add_sub {σ a : Fin n → ℝ} {S : Finset (Fin n)} (hσ : 
     have h2 : σ i * (σ i * a i + h i) = a i + σ i * h i := by
       linear_combination (a i) * hσ i
     linarith
-  · have hx : signedTarget σ a S i = 0 := if_neg (Finset.mem_compl.mp hi)
+  · have hx : signedTarget σ a S i = 0 := ite_eq_right (Finset.mem_compl.mp hi)
     simp [hx]
 
 /-- For a sufficiently small positive step the norm difference is exactly linear. -/
@@ -66,7 +66,7 @@ theorem exists_step_l1_eq {σ a : Fin n → ℝ} {S : Finset (Fin n)} (hσ : IsS
     linarith
   have hon : ∀ i ∈ S, |(signedTarget σ a S + s • h) i| = a i + s * (σ i * h i) := by
     intro i hi
-    have hx : signedTarget σ a S i = σ i * a i := if_pos hi
+    have hx : signedTarget σ a S i = σ i * a i := ite_eq_left hi
     have hσ1 := Obstruction.abs_eq_one_of_sq (hσ i)
     have h1 : σ i * a i + s * h i = σ i * (a i + s * (σ i * h i)) := by
       linear_combination (-(s * h i)) * hσ i
@@ -79,15 +79,15 @@ theorem exists_step_l1_eq {σ a : Fin n → ℝ} {S : Finset (Fin n)} (hσ : IsS
     rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hx, h1, abs_mul, hσ1, one_mul, abs_of_nonneg h3]
   have hoff : ∀ i ∈ Sᶜ, |(signedTarget σ a S + s • h) i| = s * |h i| := by
     intro i hi
-    have hx : signedTarget σ a S i = 0 := if_neg (Finset.mem_compl.mp hi)
+    have hx : signedTarget σ a S i = 0 := ite_eq_right (Finset.mem_compl.mp hi)
     rw [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hx, zero_add, abs_mul, abs_of_nonneg hs0]
   have hxon : ∀ i ∈ S, |signedTarget σ a S i| = a i := by
     intro i hi
-    have hx : signedTarget σ a S i = σ i * a i := if_pos hi
+    have hx : signedTarget σ a S i = σ i * a i := ite_eq_left hi
     rw [hx, abs_mul, Obstruction.abs_eq_one_of_sq (hσ i), one_mul, abs_of_pos (ha i hi)]
   have hxoff : ∀ i ∈ Sᶜ, |signedTarget σ a S i| = 0 := by
     intro i hi
-    have hx : signedTarget σ a S i = 0 := if_neg (Finset.mem_compl.mp hi)
+    have hx : signedTarget σ a S i = 0 := ite_eq_right (Finset.mem_compl.mp hi)
     rw [hx, abs_zero]
   unfold l1 derivD
   rw [← Finset.sum_add_sum_compl S (fun i => |(signedTarget σ a S + s • h) i|),
