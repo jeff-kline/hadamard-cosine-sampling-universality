@@ -15,6 +15,8 @@ On 22 December 2026 the author approved the introduction pass (definitions befor
 | A1 · Claims and verification | PASS | See below. |
 | R1 · Reproduction and archive | PASS | `make paper` builds byte-identical PDFs twice, also from a clean `git archive` extraction and from the Zenodo archive; `make lean` rebuilds the Lean project and compares its axiom report with the one pinned from CI; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI: see Publication below. [Verification](VERIFICATION.md) |
 
+Hexagon deposit: [hexagon:2612.06220v1](https://hexagonmath.org/abs/2612.06220), 22 December 2026, CC BY 4.0, subject math.IT with cross-lists math.PR and math.ST. Hexagon compiled it from the uploaded source, `main.tex` (byte-identical to `paper/main.tex` at commit `a9d6449`); its text is identical to the living PDF apart from Hexagon's identifier stamp.
+
 **P1.** A logged rescan on 21 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) refreshed an earlier screen made the same day. It covered:
 - GitHub repositories and code, with a passing positive control;
 - Zenodo;

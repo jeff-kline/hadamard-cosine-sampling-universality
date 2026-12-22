@@ -91,6 +91,8 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 Jeffery Kline, *A geometric criterion for universality in Hadamard and cosine sampling*, version 1.0.0, [doi:10.5281/zenodo.25533985](https://doi.org/10.5281/zenodo.25533985). All versions: [doi:10.5281/zenodo.25533984](https://doi.org/10.5281/zenodo.25533984). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.06220](https://hexagonmath.org/abs/2612.06220) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-The paper and its source are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
+The paper and its source are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
