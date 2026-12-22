@@ -274,7 +274,6 @@ theorem pderiv_toPoly [DecidableEq σ] (A : (Fin (d + 1) → σ) → ℝ) (hA : 
     rw [hcount, hscale]
     refine mul_left_cancel₀ (fact_pos (tupleCount f0)).ne' ?_
     rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, hfact] at hL
-    dsimp only at hR
     rw [← hg0] at hR
     linear_combination hL - ((d : ℝ) + 1) * hR
   · have hR : (∑ f : Fin d → σ, if tupleCount f = α
