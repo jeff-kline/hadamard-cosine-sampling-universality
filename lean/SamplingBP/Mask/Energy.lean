@@ -97,7 +97,7 @@ theorem bracket_comm (p q : MvPolynomial σ ℝ) : bracket p q = bracket q p := 
   classical
   rw [bracket_eq_sum p q (p.support ∪ q.support) subset_union_left subset_union_right,
     bracket_eq_sum q p (p.support ∪ q.support) subset_union_right subset_union_left]
-  exact sum_congr rfl fun α _ => le_of_eq (by ring)
+  exact sum_congr rfl fun α _ => by ring
 
 theorem bracket_add_left (p q r : MvPolynomial σ ℝ) :
     bracket (p + q) r = bracket p r + bracket q r := by
@@ -142,7 +142,7 @@ theorem energy_eq_sum (p : MvPolynomial σ ℝ) (s : Finset (σ →₀ ℕ)) (hp
     energy p = ∑ α ∈ s, fact α * p.coeff α ^ 2 := by
   unfold energy
   rw [bracket_eq_sum p p s hp hp]
-  exact sum_congr rfl fun α _ => le_of_eq (by ring)
+  exact sum_congr rfl fun α _ => by ring
 
 theorem energy_nonneg (p : MvPolynomial σ ℝ) : 0 ≤ energy p := by
   rw [energy_eq_sum p p.support Subset.rfl]

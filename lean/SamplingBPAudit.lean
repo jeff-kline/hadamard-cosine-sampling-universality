@@ -34,3 +34,9 @@ import SamplingBP
 #print axioms SamplingBP.sum_energy_pderiv_X_sq
 #print axioms SamplingBP.energy_one
 #print axioms SamplingBP.energy_X_add_X
+#print axioms SamplingBP.admissible_nonempty
+#print axioms SamplingBP.fixedCountWeight_nonneg
+#print axioms SamplingBP.bernoulliWeight_nonneg
+#print axioms SamplingBP.gaussianTail_nonneg
+#print axioms SamplingBP.curveObjective_image_nonempty
+#print axioms SamplingBP.bddBelow_curveObjective_image
