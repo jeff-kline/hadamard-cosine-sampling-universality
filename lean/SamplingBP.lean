@@ -8,6 +8,7 @@ public import SamplingBP.Curve
 public import SamplingBP.Diagram
 public import SamplingBP.Helpers.Sampling
 public import SamplingBP.Helpers.Gaussian
+public import SamplingBP.Helpers.Variance
 public import SamplingBP.Lemmas
 public import SamplingBP.Variance
 public import SamplingBP.Statements

@@ -44,3 +44,12 @@ import SamplingBP
 #print axioms SamplingBP.Delta_lt_one
 #print axioms SamplingBP.TransformSeq.exists_sizesTendTo
 #print axioms SamplingBP.TransformSeq.diffuse_iff_tendsto_gamma
+#print axioms SamplingBP.sum_queryVec_sq
+#print axioms SamplingBP.expect_diagStat_bernoulli
+#print axioms SamplingBP.variance_diagStat_bernoulli
+#print axioms SamplingBP.expect_diagStat_fixedCount
+#print axioms SamplingBP.variance_diagStat_fixedCount
+#print axioms SamplingBP.exists_queryVec_eq_single
+#print axioms SamplingBP.variance_diagStat_single
+#print axioms SamplingBP.diagnostic_iff_diffuse_bernoulli
+#print axioms SamplingBP.diagnostic_iff_diffuse_fixedCount
