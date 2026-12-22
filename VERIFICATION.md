@@ -8,4 +8,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 ## Candidate record
 
-The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-21.sha256)). The reading copy `paper/main.pdf` has SHA-256 `25a87753fe2cabe3284298fb8778c8dbc2cc722d9bce57630932fbe623ef98fe`.
+The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-21.sha256)). The reading copy `paper/main.pdf` has SHA-256 `ec87ea9f2156d3613efa91cc01f49d2aff415465d1e6dc8d9dab3a24f874d041`.

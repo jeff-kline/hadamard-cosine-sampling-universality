@@ -255,3 +255,11 @@ This pass applies the recommended edits of audit/reports/claims-check-2.md (verd
 Build: 53 pages, no warnings. README: 18 inline spans and 1 display, equal to the source counts. Pass 5 sentences still need a cold check before the tag.
 e26d9039a9c48ea8f742077fa396875ff9bddf3dff2bb442d9b2d45f3f613017  paper/main.tex
 25a87753fe2cabe3284298fb8778c8dbc2cc722d9bce57630932fbe623ef98fe  paper/main.pdf
+
+## Pass 6 (coordinator, 21 Dec 2026)
+
+This pass applies audit/reports/claims-check-3.md (verdict FIXES-NEEDED, one must-fix item).
+- P5-9a (must-fix), P5-9b, P5-9c: README row 4 now states the signal and noise hypotheses of Theorem B(ii): signals with i.i.d. entries and Gaussian noise. It also says "design signs fixed in advance" and "in-sample prediction error".
+- P5-2: the Wang–Zhong–Fan entry bound now reads "and all large n", following their (2.8).
+- Not changed: the approved abstract and the README introduction keep "prediction error". The theorem itself says "in-sample prediction error". Changing the abstract is the author's decision.
+- Pass 6 (claims-check-3, one must-fix in README row 4): README row 4 now carries the i.i.d.-signal and Gaussian-noise hypotheses of Theorem B(ii); WZF "for all large n". pdf ec87ea9f2156d361.
