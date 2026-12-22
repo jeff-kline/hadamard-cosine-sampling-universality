@@ -123,7 +123,8 @@ theorem sum_reserve_le_prob₂ {H : Matrix (Fin n) (Fin n) ℝ} {σ : Fin n → 
           (bernoulliWeight n ρ) (fun R S => Success H σ R S) := by
   have hb : 1 - (1 - lam) * (1 - β) ∈ Set.Icc (0 : ℝ) 1 := by
     have h1 := mul_nonneg (sub_nonneg.mpr hlam.2) (sub_nonneg.mpr hβ.2)
-    have h2 := mul_le_one₀ (sub_le_self 1 hlam.1) (sub_nonneg.mpr hβ.2) (sub_le_self 1 hβ.1)
+    have h2 : (1 - lam) * (1 - β) ≤ 1 :=
+      (mul_le_of_le_one_left (sub_nonneg.mpr hβ.2) (sub_le_self 1 hlam.1)).trans (sub_le_self 1 hβ.1)
     exact ⟨by linarith, by linarith⟩
   rw [Finset.sum_comm, prob₂_eq_sum_right]
   refine Finset.sum_le_sum fun S _ => ?_
