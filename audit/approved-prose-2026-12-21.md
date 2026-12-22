@@ -66,3 +66,9 @@ Theorem B: "the span of independently sampled rows of $U$" -> "the span of sampl
 
 2. Paragraph before Theorem D: "correlations of order $n^{-1/2}$" -> "correlations of magnitude $O(n^{-1/2})$" (some of these correlations are exactly zero). The reader's optional additional sentence for Theorem D was not part of the recommendation and is not applied.
 3. "What is credited" renamed "Relation to earlier work"; the paragraph is split into three (the transition and the proposed mechanism; signed-permutation models; the spectral bound and other tools), with no wording change.
+
+## Approved 22 December 2026: site entry (author: "use strongly convex regression, then do the admission bundle")
+
+Title: A geometric criterion for universality in Hadamard and cosine sampling
+
+Blurb: the author's own text, with "regression" changed to "strongly convex regression" at the coordinator's suggestion. When do structured measurements recover sparse signals as well as Gaussian ones? For Hadamard and cosine transforms, we show that the answer depends on a simple geometric quantity – the largest absolute cosine between the signal's prescribed sign vector and any row of the transform. With randomly chosen support and measured rows, basis pursuit follows the Gaussian phase transition at every density pair off the curve exactly when this cosine tends to zero. A single exceptional Hadamard row can split the transition into two thresholds. Between them, recovery succeeds with high probability precisely when that row is measured. With two exceptional rows, even their cosines and joint sign-pattern frequencies need not determine the outcome. The criterion answers two questions of Dudeja, Sen and Lu for these designs and extends to fixed-length iterative algorithms and strongly convex regression. Parts of the proofs are formally verified in Lean 4.

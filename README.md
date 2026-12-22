@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.0, 22 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-22.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-cosine-sampling-universality/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25533985](https://doi.org/10.5281/zenodo.25533985), all versions [10.5281/zenodo.25533984](https://doi.org/10.5281/zenodo.25533984). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 A recurring question in compressed sensing is when structured measurements recover sparse signals as well as Gaussian measurements. We give a simple geometric characterization for Hadamard and cosine transforms.
 
@@ -86,6 +86,10 @@ The paper's proofs were checked by process-separated AI reviews ([examinations](
 - **Lemma A.1.** Appendix A uses the starred norm of Section 3.1 on labels $(a,\alpha)$, so the polynomial model of Lemma 3.3 applies. Claim 1 of Section A.4 uses the product bound and Parseval for the orthogonal base matrix $B$, which Lean proves for polynomials (`energy_mul_le`, `sum_energy_sum_smul`). `sum_abs_crossed_le`, a real inequality, is the Cauchy–Schwarz bound on the crossed Gram term in Section A.7, with $B$ in place of $U$. The rest of the proof, including the collision, reused-frequency and Gram estimates, is not formalized.
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it.
+
+## Citation
+
+Jeffery Kline, *A geometric criterion for universality in Hadamard and cosine sampling*, version 1.0.0, [doi:10.5281/zenodo.25533985](https://doi.org/10.5281/zenodo.25533985). All versions: [doi:10.5281/zenodo.25533984](https://doi.org/10.5281/zenodo.25533984). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

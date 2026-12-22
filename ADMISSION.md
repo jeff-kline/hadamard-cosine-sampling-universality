@@ -1,8 +1,8 @@
 # Release record
 
-Current verdict: NOT YET ADMITTED
+**Current verdict: ADMITTED.** Version 1.0.0, 22 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
-22 December 2026. This is the release candidate for version 1.0.0 of *A geometric criterion for universality in Hadamard and cosine sampling*. The author approved the following on 21 December 2026 ([approved text](audit/approved-prose-2026-12-21.md)):
+22 December 2026. This is the record for version 1.0.0 of *A geometric criterion for universality in Hadamard and cosine sampling*. The author approved the following on 21 December 2026 ([approved text](audit/approved-prose-2026-12-21.md)):
 - the title;
 - the abstract, which is also the README introduction;
 - the repository name.
@@ -12,8 +12,8 @@ On 22 December 2026 the author approved the introduction pass (definitions befor
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (searches not performed are listed below) | See below. |
-| A1 · Claims and verification | PASS (pending final rerun at freeze) | See below. |
-| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF reproducibly; `make lean` rebuilds the Lean project and compares its axiom report with the one pinned from CI; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI are pending. [Verification](VERIFICATION.md) |
+| A1 · Claims and verification | PASS | See below. |
+| R1 · Reproduction and archive | PASS | `make paper` builds byte-identical PDFs twice, also from a clean `git archive` extraction and from the Zenodo archive; `make lean` rebuilds the Lean project and compares its axiom report with the one pinned from CI; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI: see Publication below. [Verification](VERIFICATION.md) |
 
 **P1.** A logged rescan on 21 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) refreshed an earlier screen made the same day. It covered:
 - GitHub repositories and code, with a passing positive control;
@@ -63,5 +63,12 @@ The Weil bound is cited to Lidl and Niederreiter, Theorem 5.41. That theorem num
 **Scope.** Theorems A–D and Corollary 10.1, with the supporting results of Sections 2–11 and Appendices A and B. The class-wide variance criterion, several persistent correlations, LASSO coefficient risk and convergence rates are open problems (Section 12).
 
 **Repository.** The repository is jeff-kline/hadamard-cosine-sampling-universality on GitHub, private from 21 December 2026 and public since 22 December 2026; the Lean formalization was developed on its `lean` branch and merged into `main` on 22 December 2026 in merge commit e184e86 (branch tip 88815ec). The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+
+**Publication.**
+- GitHub published v1.0.0 on 22 December 2026. The annotated tag `v1.0.0` (tag object e9bb9d7, tagger the author's GitHub noreply identity) points to commit 6f80cffe98b634462f0b7bb677142e81f8242569. [Release](https://github.com/jeff-kline/hadamard-cosine-sampling-universality/releases/tag/v1.0.0)
+- Zenodo record 25533985, published 22 December 2026: version DOI [10.5281/zenodo.25533985](https://doi.org/10.5281/zenodo.25533985), all versions [10.5281/zenodo.25533984](https://doi.org/10.5281/zenodo.25533984). Title, creator, version v1.0.0, license GPL-3.0 and resource type match; the DOI resolves.
+- The Zenodo file `jeff-kline/hadamard-cosine-sampling-universality-v1.0.0.zip` (1174758 bytes, MD5 ee6cf5d8f7f03ce8acf44f00dc5e002b, SHA-256 c9da1180e54266fad05c87f480fa0fa763338a5a0e13eec45230e7a88e7fb82c) is byte-identical to the GitHub `zipball/v1.0.0` downloaded twice and pinned before the release. As a secondary check, `git archive v1.0.0` (zip, 1171248 bytes) gave identical bytes twice; it is not expected to equal the provider zipball.
+- `make paper` on the extracted Zenodo archive reproduces the tagged PDF (SHA-256 329139f7ce43fdcaa04535873eea9a148fdef96eec143825b4620fcacb48167c), and every hash in its `MANIFEST.sha256` verifies.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-hadamard-cosine-sampling-universality), commit 704df26, deployed and read back on 22 December 2026, with the repository link and the version DOI.
 
 Admission is a release decision. It is not peer review and not a certificate of correctness.
