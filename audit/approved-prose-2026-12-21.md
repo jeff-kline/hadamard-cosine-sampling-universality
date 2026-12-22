@@ -33,3 +33,9 @@ jeff-kline/hadamard-cosine-sampling-universality
 ## Abstract amendment — APPROVED by the author, 21 December 2026
 
 "prediction error" → "in-sample prediction error" in the last sentence of the abstract (and the README introduction), matching Theorem B(ii). Applied above.
+
+## Approved 22 December 2026: paragraph before Theorem D (replaces "Theorem D is stated precisely in Section 11.")
+
+> Theorem C raises a natural question: when finitely many rows keep a nonvanishing cosine with the signs, are the thresholds determined by those cosines, perhaps together with the frequencies of the joint sign patterns? Theorem D answers no, already for two rows. In a single Hadamard matrix it gives two sign prescriptions that agree in both exceptional cosines, in every joint sign-pattern frequency and in the signed support masses, yet have different thresholds. Between the two thresholds, one prescription is recovered with probability tending to one whenever both distinguished rows are measured, while the other fails with probability tending to one even when all three named rows are measured. The difference lies in the product of the two exceptional rows: multiplying by it permutes the rows of $H$ in one case and spreads each remaining base row almost evenly over the base rows in the other. Beyond one exceptional row, recovery therefore depends on how the rows of the matrix multiply, not only on how the signs correlate with them. The gap between the thresholds is of order $r^8$, small but nonzero, and inside it the outcome is all or nothing. The precise statement is Theorem 11.1.
+
+Pending the cold claims check of the introduction pass ("spreads almost evenly" vs the O(m^{-1/2}) bound; the conditional limits of Theorem 11.1).

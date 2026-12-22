@@ -12,6 +12,7 @@
 \fancyhead[R]{\small\color{ink}Draft}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
+\makeatletter\newcommand{\inlinetable}{\def\@captype{table}}\makeatother
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -1508,6 +1509,38 @@ for fixed sufficiently small biases on the stated ray. First fix these constants
 By Section~\ref{app:existence} every other split threshold is above $b_P$ for sufficiently small fixed masses, since the quadratic gaps dominate this eighth-order width. The mixed both-in threshold is independent of the four other bits, and omission only raises it. Thus throughout the specified open interval the split experiment succeeds precisely on the both-in event, up to vanishing error probability, while the mixed experiment fails with probability tending to one. The probability of including both rows tends to $\delta^2$ for either row model. Conditioning on any further fixed statuses costs only a bounded factor. This proves Theorem~\ref{thm:tworows}.
 
 The numbers $\alpha,\beta$ in the coefficient are whole-matrix averages. For instance, after split modulation $W(l_1,l_2)^\top=\sqrt2(\alpha,\beta)^\top$, which accounts for the factor $1/2$ in Section~\ref{app:existence} relative to the whole-matrix normalization.
+
+\section*{Formal verification}
+The release repository contains a Lean~4 formalization with Mathlib (directory \texttt{lean/}). Its build compiles every Lean file in it, contains no unproved statement, and every formal proof uses only Lean's standard axioms. Table~\ref{tab:lean} lists its coverage; the repository's README names the formal declarations.
+
+\begin{center}\small\inlinetable
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright}p{.3\textwidth}>{\raggedright}p{.1\textwidth}>{\raggedright\arraybackslash}p{.5\textwidth}}
+\hline
+Result & Proof in the paper & Formalized in Lean~4\\
+\hline
+Theorem~\ref{thm:A} & yes & partial: (3)~$\Rightarrow$~(1); statement (2) for Bernoulli sampling at constant rates, from four inputs that the paper derives from (1) and~\eqref{eq:S}\\
+Theorem~\ref{thm:B} & yes & partial: the variance step of the converses in (i) and (ii), at fixed counts and at constant Bernoulli rates\\
+Theorems~\ref{thm:C} and~\ref{thm:D} (Theorems~\ref{thm:onerow} and~\ref{thm:tworows}) & yes & partial: the deterministic certificate and kernel-witness steps shared with Theorem~\ref{thm:A}\\
+Corollary~\ref{cor:dct} & yes & partial: its first sentence, the bounds~\eqref{eq:S} for the DCT-II, and the necessity half of its recovery criterion\\
+Lemma~\ref{lem:eval} & yes & partial: polynomial forms of the derivative energy identity and the product bound used in its proof\\
+Lemma~\ref{lem:query} & yes & partial: polynomial forms of energy estimates used in its proof\\
+Lemma~\ref{lem:channel} & yes & partial: polynomial forms of the product bound and of Parseval for the base matrix, and the Cauchy--Schwarz bound on the crossed Gram term\\
+Lemmas~\ref{lem:merge} and~\ref{lem:repair}; Proposition~\ref{prop:gap} & yes & no\\
+\hline
+\end{tabular}
+\caption{Coverage of the Lean formalization.}\label{tab:lean}
+\end{center}
+
+The formal proofs check the necessity half of Theorem~\ref{thm:A}, the deterministic steps that turn four probabilistic inputs into its statement (2) for Bernoulli sampling at constant rates, the variance step behind the converses of Theorem~\ref{thm:B}, the entry bounds of the DCT-II and polynomial forms of the tensor energy estimates of Section~\ref{sec:tensors}. The inputs are an approximate dual witness and an approximate kernel witness (Sections~\ref{sec:witness}--\ref{sec:calib}), a spectral gap on the support (Section~\ref{sec:gap}) and the reserve repair of Lemma~\ref{lem:repair}; the paper derives them from (1) and~\eqref{eq:S}, and they are not formalized. The rest, from the pairing lemma and the limit laws for tensor evaluations to the regression and threshold analysis, is mostly probability and asymptotic analysis; formalizing it was outside the budget for this release.
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:A}.} The implication (3)~$\Rightarrow$~(1) is proved for fixed counts and for Bernoulli sampling at constant rates or at rates tending to the limits, for every sequence of real orthogonal matrices, without~\eqref{eq:S}, together with an explicit instance of the failure of Section~\ref{sec:converse}. Statement (2), for Bernoulli sampling at constant rates, is derived from the four inputs through the dual-certificate criterion of Section~\ref{sec:geom} and the conversion of Section~\ref{sec:conversion}; no formal example satisfies the inputs. Statement (2) at fixed counts or varying rates is not formalized.
+\item \emph{Theorem~\ref{thm:B}.} The statistic $\sum_{a\in R}v_a^2$ of Section~\ref{sec:calibrated} tends in probability to the sampling fraction if and only if $\|U\one\|_\infty/\sqrt n\to0$, for fixed counts and for Bernoulli sampling at a constant rate; the converses of (i) and (ii) end with this step. Its identification with $n^{-1}\one^\top P\one$, its rotated-projection limit and the ridge risk identities are not formalized.
+\item \emph{Theorems~\ref{thm:C} and~\ref{thm:D}.} Their proofs end, as that of Theorem~\ref{thm:A} does, by turning an approximate witness into a dual certificate through reserve repair, or an approximate kernel witness into a strict decrease (Sections~\ref{sec:slack} and~\ref{app:threshold}); these steps are proved for every real orthogonal matrix, row set and support. Nothing specific to one or two exceptional rows is formalized.
+\item \emph{Corollary~\ref{cor:dct}.} The bounds~\eqref{eq:S} with $K=\sqrt2$ and $L=1$ are proved for the orthonormal DCT-II of every order and after any column sign changes; with its orthogonality, also proved, the necessity results of Theorem~\ref{thm:A} apply to it. Sufficiency, and the computation and regression conclusions, are not formalized.
+\item \emph{Lemmas~\ref{lem:eval} and~\ref{lem:query}.} Symmetric tensors of bounded degree are modelled as polynomials, with a proof that the polynomial pairing is the starred inner product. The derivative energy identity~\eqref{eq:derivenergy} and the product bound, which the deletion step of Lemma~\ref{lem:eval} uses, and the mixed-derivative bound, the crossed Gram bound and collision cases (b), (c) and (d) of the proof of Lemma~\ref{lem:query} are proved for polynomials. The collision bound~\eqref{eq:collision} and the replacement and pairing steps of Lemma~\ref{lem:eval}, and the first lines of~\eqref{eq:23}, collision case (a), the Gram identity, the leading-term bound~\eqref{eq:25a} and the limit statements in Lemma~\ref{lem:query}, are not formalized.
+\item \emph{Lemma~\ref{lem:channel}.} The product bound and Parseval for the base matrix used in Claim~1 of Section~\ref{app:construction} are proved for polynomials, and the Cauchy--Schwarz bound on the crossed Gram term in Section~\ref{app:grams} is proved as a real inequality. The rest of its proof is not formalized.
+\end{itemize}
 
 \section*{Role of AI}
 AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
