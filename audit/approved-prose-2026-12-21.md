@@ -61,3 +61,8 @@ Coordinator correction to item 4, reported to the author: $m^{-1/2}$ -> $n^{-1/2
 ## Approved 22 December 2026: Theorem B wording (author: "1 > yes")
 
 Theorem B: "the span of independently sampled rows of $U$" -> "the span of sampled rows of $U$" (fixed-count sampling draws rows without replacement, so they are not independent).
+
+## Approved 22 December 2026: outside reader's items 2 and 3 (author: "approve the recommendations")
+
+2. Paragraph before Theorem D: "correlations of order $n^{-1/2}$" -> "correlations of magnitude $O(n^{-1/2})$" (some of these correlations are exactly zero). The reader's optional additional sentence for Theorem D was not part of the recommendation and is not applied.
+3. "What is credited" renamed "Relation to earlier work"; the paragraph is split into three (the transition and the proposed mechanism; signed-permutation models; the spectral bound and other tools), with no wording change.

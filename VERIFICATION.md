@@ -14,4 +14,4 @@ The formalization was developed on the branch `lean`, whose tip 88815ec also bui
 
 ## Candidate record
 
-The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-21.sha256)). The reading copy `paper/main.pdf` has SHA-256 `022f95f971c8ef87c28e02866628ad8786e2e04eb4779e4772214325c3d5efbe`.
+The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-21.sha256)). The reading copy `paper/main.pdf` has SHA-256 `329139f7ce43fdcaa04535873eea9a148fdef96eec143825b4620fcacb48167c`.
