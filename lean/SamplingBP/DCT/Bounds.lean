@@ -129,14 +129,12 @@ theorem reflect_involutive (n : ℕ) : Function.Involutive (reflect (n := n)) :=
   rw [val_reflect, val_reflect]
   split_ifs <;> omega
 
-/-- The second inequality of (S) for the DCT-II, `‖(B - J_n)ᵀ x‖² ≤ ‖x‖² / n`. -/
-theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
-    ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2 ≤ 1 / (n : ℝ) * ∑ a, x a ^ 2 := by
-  rcases Nat.eq_zero_or_pos n with h0 | hpos
-  · subst h0
-    simp
-  have hn : (0 : ℝ) < n := by exact_mod_cast hpos
-  obtain ⟨y, hy⟩ : ∃ y : Fin n → ℝ, y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a := ⟨_, rfl⟩
+/-- The quadratic form of `(B - J_n)(B - J_n)ᵀ` in terms of the reflection `a ↦ n - a`;
+`y` is `x` with the entry at index zero removed. -/
+theorem dct_sum_sq_transpose_eq {n : ℕ} {x y : Fin n → ℝ}
+    (hy : y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a) :
+    ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2
+      = (∑ a, (y a ^ 2 - y a * y (reflect a))) / (2 * (n : ℝ)) := by
   have hexp : ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2
       = ∑ a, ∑ c, x a * x c
           * ∑ i, (dct n a i ^ 2 - 1 / (n : ℝ)) * (dct n c i ^ 2 - 1 / (n : ℝ)) := by
@@ -186,6 +184,13 @@ theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
       rw [Finset.sum_congr rfl fun c _ => hterm c, ← Finset.sum_div, Finset.sum_sub_distrib,
         ← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_ite_eq, Finset.sum_ite_eq',
         ite_eq_left (Finset.mem_univ _), ite_eq_left (Finset.mem_univ _), sq]
+  rw [hexp, Finset.sum_congr rfl fun a _ => hrow a, ← Finset.sum_div]
+
+/-- The second inequality of (S) for the DCT-II, `‖(B - J_n)ᵀ x‖² ≤ ‖x‖² / n`. -/
+theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
+    ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2 ≤ 1 / (n : ℝ) * ∑ a, x a ^ 2 := by
+  obtain ⟨y, hy⟩ : ∃ y : Fin n → ℝ, y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a :=
+    ⟨_, rfl⟩
   have hswap : ∑ a, y (reflect a) ^ 2 = ∑ a, y a ^ 2 :=
     Equiv.sum_comp (Function.Involutive.toPerm reflect (reflect_involutive n)) (fun a => y a ^ 2)
   have hbound : ∑ a, (y a ^ 2 - y a * y (reflect a)) ≤ 2 * ∑ a, y a ^ 2 := by
@@ -202,11 +207,58 @@ theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
     · rw [zero_pow two_ne_zero]
       exact sq_nonneg _
     · exact le_rfl
-  rw [hexp, Finset.sum_congr rfl fun a _ => hrow a, ← Finset.sum_div]
+  rw [dct_sum_sq_transpose_eq hy]
   calc (∑ a, (y a ^ 2 - y a * y (reflect a))) / (2 * (n : ℝ))
       ≤ (2 * ∑ a, x a ^ 2) / (2 * (n : ℝ)) :=
         div_le_div_of_nonneg_right (by linarith) (by positivity)
     _ = 1 / (n : ℝ) * ∑ a, x a ^ 2 := by ring
+
+/-- For `n ≤ 2` the matrix `B - J_n` is zero: the second norm in (S) vanishes. -/
+theorem dct_sum_sq_transpose_eq_zero {n : ℕ} (hn : n ≤ 2) (x : Fin n → ℝ) :
+    ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2 = 0 := by
+  obtain ⟨y, hy⟩ : ∃ y : Fin n → ℝ, y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a :=
+    ⟨_, rfl⟩
+  have hfix : ∀ a : Fin n, reflect a = a := fun a => by
+    have := a.isLt
+    apply Fin.ext
+    rw [val_reflect]
+    split_ifs <;> omega
+  rw [dct_sum_sq_transpose_eq hy,
+    Finset.sum_eq_zero fun a _ => by rw [hfix, sq, sub_self], zero_div]
+
+/-- For `n ≥ 3` the bound `1 / n` is attained, by `e_1 - e_{n-1}`: the second norm in (S) is
+exactly `1 / √n`. -/
+theorem dct_sum_sq_transpose_attained {n : ℕ} (hn : 3 ≤ n) :
+    ∃ x : Fin n → ℝ, 0 < ∑ a, x a ^ 2 ∧
+      ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2 = 1 / (n : ℝ) * ∑ a, x a ^ 2 := by
+  obtain ⟨x, hx⟩ : ∃ x : Fin n → ℝ, x = fun a : Fin n =>
+      if (a : ℕ) = 1 then 1 else if (a : ℕ) = n - 1 then -1 else 0 := ⟨_, rfl⟩
+  have hx0 : x = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a := by
+    funext a
+    split_ifs with h
+    · rw [hx]
+      simp only
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+    · rfl
+  have hodd : ∀ a : Fin n, x (reflect a) = -x a := fun a => by
+    have := a.isLt
+    simp only [hx, val_reflect]
+    split_ifs <;> first | omega | norm_num
+  have hpos : 0 < ∑ a, x a ^ 2 := by
+    have h1 : x ⟨1, by omega⟩ ^ 2 = 1 := by
+      rw [hx]
+      simp
+    have h2 := Finset.single_le_sum (f := fun a => x a ^ 2) (fun _ _ => sq_nonneg _)
+      (Finset.mem_univ (⟨1, by omega⟩ : Fin n))
+    linarith
+  refine ⟨x, hpos, ?_⟩
+  have h2 : ∑ a, (x a ^ 2 - x a * x (reflect a)) = 2 * ∑ a, x a ^ 2 := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun a _ => by
+      rw [hodd]
+      ring
+  rw [dct_sum_sq_transpose_eq hx0, h2]
+  ring
 
 /-- **The DCT-II satisfies (S)** with `K = √2`, `L = 1` at every order. -/
 theorem dct_entryBounds (n : ℕ) : EntryBounds (dct n) (√2) 1 := by

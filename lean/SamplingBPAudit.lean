@@ -22,3 +22,6 @@ import SamplingBP
 #print axioms SamplingBP.gaussianTail_nonneg
 #print axioms SamplingBP.curveObjective_image_nonempty
 #print axioms SamplingBP.bddBelow_curveObjective_image
+#print axioms SamplingBP.dct_sum_sq_transpose_eq
+#print axioms SamplingBP.dct_sum_sq_transpose_eq_zero
+#print axioms SamplingBP.dct_sum_sq_transpose_attained

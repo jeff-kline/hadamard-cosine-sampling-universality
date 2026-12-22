@@ -25,8 +25,9 @@ Every statement holds for every `n`, including `n = 0`.
 | `sum_cos_mul_cos` | "The product-to-sum formula" |
 | `dct_mul_transpose` | "gives orthogonality" |
 | `dct_gram_of_eq_zero`, `dct_gram` | "For a, c > 0 the row Gram is [(B−J_n)(B−J_n)ᵀ]_ac = (1_{a=c} − 1_{a+c=n})/(2n)." |
-| `dct_sum_sq_transpose_le` | "‖B − J_n‖_op = 1/√n for n ≥ 3 and 0 for n = 1, 2": the upper bound only. |
+| `dct_sum_sq_transpose_le`, `dct_sum_sq_transpose_attained`, `dct_sum_sq_transpose_eq_zero` | "‖B − J_n‖_op = 1/√n for n ≥ 3 and 0 for n = 1, 2": upper bound, equality for n ≥ 3, zero for n ≤ 2. |
+| `dct_sum_sq_transpose_eq` | "on nonzero indices this is (I − R)/(2n)", with R the permutation a ↦ n − a. |
 | `dct_entryBounds` | Corollary `cor:dct`: "The DCT-II satisfies (S) with K = √2, L = 1 along arbitrary orders." |
 | `dct_entryBounds_signs` | The same in the signed coordinates U = H diag(σ). |
 
-Not stated: equality in the norm for n ≥ 3, and the recovery conclusions of Corollary `cor:dct`.
+Not stated: the recovery conclusions of Corollary `cor:dct`.
