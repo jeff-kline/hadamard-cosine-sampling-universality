@@ -1,3 +1,36 @@
 import SamplingBP
 
 #print axioms SamplingBP.setup_check
+#print axioms SamplingBP.coeff_X_mul_pderiv
+#print axioms SamplingBP.fact_pos
+#print axioms SamplingBP.fact_zero
+#print axioms SamplingBP.fact_single
+#print axioms SamplingBP.fact_single_add
+#print axioms SamplingBP.bracket_eq_sum
+#print axioms SamplingBP.bracket_eq_sum_of_left
+#print axioms SamplingBP.bracket_comm
+#print axioms SamplingBP.bracket_add_left
+#print axioms SamplingBP.bracket_add_right
+#print axioms SamplingBP.bracket_smul_left
+#print axioms SamplingBP.bracket_smul_right
+#print axioms SamplingBP.bracket_zero_left
+#print axioms SamplingBP.bracket_zero_right
+#print axioms SamplingBP.bracket_sum_left
+#print axioms SamplingBP.energy_eq_sum
+#print axioms SamplingBP.energy_nonneg
+#print axioms SamplingBP.energy_zero
+#print axioms SamplingBP.energy_eq_zero_iff
+#print axioms SamplingBP.bracket_sq_le
+#print axioms SamplingBP.bracket_X_mul
+#print axioms SamplingBP.energy_pderiv
+#print axioms SamplingBP.sum_energy_pderiv
+#print axioms SamplingBP.sum_energy_pderiv_le
+#print axioms SamplingBP.energy_creation_le
+#print axioms SamplingBP.bracket_monomial_left
+#print axioms SamplingBP.energy_monomial
+#print axioms SamplingBP.energy_X_sq
+#print axioms SamplingBP.energy_X
+#print axioms SamplingBP.energy_X_mul_X
+#print axioms SamplingBP.sum_energy_pderiv_X_sq
+#print axioms SamplingBP.energy_one
+#print axioms SamplingBP.energy_X_add_X
