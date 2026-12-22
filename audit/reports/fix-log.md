@@ -271,3 +271,13 @@ The author approved "in-sample prediction error" in the abstract. Applied to the
 ## Pass 8 (coordinator, 21 Dec 2026): structure figure
 
 The author asked for a conceptual map of the paper. This pass adds Figure 1 (TikZ, placed after the Organization paragraph of Section 1). Its boxes and arrows follow the Dependencies paragraph and the section openings: §5 and §6 on the success route of Theorem A only; the failure route by the §7.2 witness; the converse by orthogonality alone; Theorem B from the engine, with no spectral input; Theorems C and D from the routes of Theorem A, D adding the channel lemma. The Organization paragraph and the README Paper section now point to the figure, and VERIFICATION lists tikz. Paper: 54 pages, no warnings. A cold check of the figure is required before the tag.
+
+## Pass 9 (coordinator, 21 Dec 2026): figure corrections
+
+This pass applies audit/reports/figure-check.md (3 must-fix items). The coordinator checked each against §7.3 l.~701 and the Dependencies paragraph.
+- The routes above and below the curve use different witnesses, so "the same vector" is removed. The boxes now cite §§7.2–7.3: measured rows above the curve, the complementary witness in the unmeasured rows below it.
+- The spectral bound is fed from the Setting ("entry bound only"), not from the engine. The flow is spectral bound, then repair, then "exact certificate" into Theorem A.
+- The caption adds that the failure of Theorem C on inclusion at r=1 uses the empty-support repair.
+- The engine box says "same limiting law as with". The README now says "on page 5".
+
+Build: 54 pages, no warnings.

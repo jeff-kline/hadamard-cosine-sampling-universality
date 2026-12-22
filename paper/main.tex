@@ -124,32 +124,33 @@ Theorem~\ref{thm:D} is stated precisely in Section~\ref{sec:tworows}.
   res/.style={box, fill=ink!8, line width=.8pt},
   lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt},
   arr/.style={->, draw=ink, line width=.6pt}]
-\node[box, text width=8.6cm] (set) at (6.2,0) {\textbf{Setting} (\S2)\\ entry bounds (S); the cosine $\gamma_n=\|H\sigma\|_\infty/\sqrt n$};
-\node[res, text width=3.7cm] (dct) at (14.6,0) {\textbf{Corollary 10.1} (\S10)\\ the DCT-II satisfies (S)};
-\node[box, text width=10.2cm] (eng) at (6.2,-1.75) {\textbf{Engine} (\S\S3--4)\\ one reused row mask gives Gaussian limits; every fixed computation then has the law of a uniformly rotated projection, exactly when $\gamma_n\to0$};
-\node[res, text width=3.7cm] (B) at (14.6,-1.75) {\textbf{Theorem B} (\S\S4, 9)\\ computations; strongly convex regression; LASSO value and fit};
-\node[box, text width=4.3cm] (up) at (1.9,-4.05) {\emph{Above the curve} (\S7.3)\\ a comparison vector is an approximate dual certificate};
-\node[box, text width=4.3cm] (down) at (7.2,-4.05) {\emph{Below the curve} (\S7.2)\\ the same vector gives a kernel direction that lowers $\|\cdot\|_1$};
-\node[box, text width=4.3cm] (conv) at (12.5,-4.05) {\emph{Converse} (\S7.4)\\ by orthogonality alone: omitting a row aligned with $\sigma$ opens a kernel direction that lowers $\|\cdot\|_1$};
-\node[box, text width=4.3cm] (gap) at (1.9,-5.9) {\textbf{Spectral bound} (\S5)\\ the measured rows stay uniformly injective on the support};
-\node[box, text width=4.3cm] (rep) at (1.9,-7.55) {\textbf{Reserve repair} (\S6)\\ spare rows make the certificate exact};
-\node[res, text width=9.2cm] (A) at (9.85,-7.55) {\textbf{Theorem A} (\S7)\\ the Gaussian transition holds off the curve exactly when $\gamma_n\to0$};
-\node[res, text width=6.2cm] (C) at (5.7,-9.6) {\textbf{Theorem C} (\S8)\\ one aligned row: thresholds $d_+<\Delta<d_-$ when it is measured or omitted};
-\node[res, text width=6.4cm] (D) at (12.75,-9.6) {\textbf{Theorem D} (\S11, Appendices A--B)\\ two aligned rows: equal cosines and pattern frequencies, different thresholds};
+\node[res, text width=3.3cm] (dct) at (1.85,0) {\textbf{Corollary 10.1} (\S10)\\ the DCT-II satisfies (S)};
+\node[box, text width=8.4cm] (set) at (8.3,0) {\textbf{Setting} (\S2)\\ entry bounds (S); the cosine $\gamma_n=\|H\sigma\|_\infty/\sqrt n$};
+\node[res, text width=3.3cm] (B) at (1.85,-2.0) {\textbf{Theorem B} (\S\S4, 9)\\ computations; strongly convex regression; LASSO value and fit};
+\node[box, text width=7.6cm] (eng) at (8.2,-2.0) {\textbf{Engine} (\S\S3--4)\\ one reused row mask gives Gaussian limits; every fixed computation then has the same limiting law as with a uniformly rotated projection, exactly when $\gamma_n\to0$};
+\node[box, text width=3.3cm] (gap) at (14.75,-2.0) {\textbf{Spectral bound} (\S5)\\ the measured rows stay uniformly injective on the support};
+\node[box, text width=3.3cm] (conv) at (1.85,-4.6) {\emph{Converse} (\S7.4)\\ by orthogonality alone: omitting a row aligned with $\sigma$ lowers $\|\cdot\|_1$};
+\node[box, text width=3.6cm] (up) at (5.95,-4.6) {\emph{Above the curve} (\S\S7.2--7.3)\\ in the measured rows, a witness from the engine approximates a dual certificate};
+\node[box, text width=3.6cm] (down) at (10.3,-4.6) {\emph{Below the curve} (\S\S7.2--7.3)\\ in the unmeasured rows, a complementary witness lowers $\|\cdot\|_1$};
+\node[box, text width=3.3cm] (rep) at (14.75,-4.6) {\textbf{Reserve repair} (\S6)\\ spare rows make an approximate certificate exact};
+\node[res, text width=9.6cm] (A) at (8.4,-7.0) {\textbf{Theorem A} (\S7)\\ the Gaussian transition holds off the curve exactly when $\gamma_n\to0$};
+\node[res, text width=5.9cm] (C) at (5.3,-9.0) {\textbf{Theorem C} (\S8)\\ one aligned row: thresholds $d_+<\Delta<d_-$ when it is measured or omitted};
+\node[res, text width=6.2cm] (D) at (12.1,-9.0) {\textbf{Theorem D} (\S11, Appendices A--B)\\ two aligned rows: equal cosines and pattern frequencies, different thresholds};
 \draw[arr] (dct) -- (set);
-\draw[arr] (set) -- (eng);
+\draw[arr] (set.south -| eng.north) -- (eng);
+\draw[arr] (set.east) -| node[lab, pos=.72] {entry bound only} (gap.north);
 \draw[arr] (eng) -- (B);
 \draw[arr] (eng.south -| up.north) -- (up);
 \draw[arr] (eng.south -| down.north) -- (down);
-\draw[arr] (up) -- (gap);
 \draw[arr] (gap) -- (rep);
-\draw[arr] (rep) -- node[lab, above] {success} (A);
+\draw[arr] (up.south) -- node[lab, right] {success} (up.south |- A.north);
+\draw[arr] (rep.south) |- node[lab, pos=.25, right] {exact certificate} (A.east);
 \draw[arr] (down.south) -- node[lab, right] {failure} (down.south |- A.north);
-\draw[arr] (conv.south) -- node[lab, right] {necessity} (conv.south |- A.north);
+\draw[arr] (conv.south) |- node[lab, pos=.25, right] {necessity} (A.west);
 \draw[arr] (A.south -| C.north) -- node[lab, right] {one row tracked exactly} (C);
 \draw[arr] (A.south -| D.north) -- node[lab, right] {channel lemma (App.~A)} (D);
 \end{tikzpicture}
-\caption{How the results fit together. Theorem~A is proved along three routes: the success route, which alone uses the spectral bound and the reserve repair; the failure route, by a kernel witness; and the converse, which uses only orthogonality. Theorem~B uses no spectral input; its LASSO part needs only the empty-support case of the repair. Theorems~C and~D reuse the routes of Theorem~A for normalized Hadamard matrices; Theorem~D also uses the channel lemma and the separation computations of the appendices.}\label{fig:map}
+\caption{How the results fit together. Theorem~A is proved along three routes. Above the curve, a witness in the measured rows, completed by the spectral bound and the reserve repair, certifies success; the spectral bound needs only the entry bound. Below the curve, a complementary witness in the unmeasured rows gives failure. The converse uses only orthogonality. Theorem~B uses no spectral input; its LASSO part needs only the empty-support case of the repair. Theorems~C and~D reuse these routes for normalized Hadamard matrices: the failure of Theorem~C on inclusion at $r=1$ also uses the empty-support repair, and Theorem~D adds the channel lemma and the separation computations of the appendices.}\label{fig:map}
 \end{figure}
 
 \section{Setting}\label{sec:setting}

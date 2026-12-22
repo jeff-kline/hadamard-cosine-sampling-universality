@@ -52,7 +52,7 @@ The Gaussian transition at $\Delta(\rho)$ is the statistical-dimension threshold
 
 ## Paper
 
-[Read the paper](paper/main.pdf) or [inspect the TeX source](paper/main.tex). Build it with `make paper`. Figure 1, in Section 1, maps how the results depend on one another.
+[Read the paper](paper/main.pdf) or [inspect the TeX source](paper/main.tex). Build it with `make paper`. Figure 1, on page 5, maps how the results depend on one another.
 
 - Section 1 states the results and credits earlier work, and Section 2 fixes the setting.
 - Sections 3 and 4 prove the tensor evaluation and the comparison with a uniformly rotated projection.
