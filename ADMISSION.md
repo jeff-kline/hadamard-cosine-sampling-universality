@@ -58,6 +58,6 @@ The Weil bound is cited to Lidl and Niederreiter, Theorem 5.41. That theorem num
 
 **Scope.** Theorems A–D and Corollary 10.1, with the supporting results of Sections 2–11 and Appendices A and B. The class-wide variance criterion, several persistent correlations, LASSO coefficient risk and convergence rates are open problems (Section 12).
 
-**Repository.** The repository is jeff-kline/hadamard-cosine-sampling-universality on GitHub, private since 21 December 2026. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/hadamard-cosine-sampling-universality on GitHub, private from 21 December 2026 and public since 22 December 2026; the Lean formalization is developed on its `lean` branch. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
 
 Admission is a release decision. It is not peer review and not a certificate of correctness.
