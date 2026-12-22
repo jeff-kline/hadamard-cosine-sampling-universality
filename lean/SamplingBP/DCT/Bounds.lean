@@ -34,20 +34,20 @@ theorem dct_mul_transpose (n : ℕ) : dct n * (dct n).transpose = 1 := by
       have h : ∀ i : Fin n, dct n a i * dct n c i = 1 / (n : ℝ) := fun i => by
         rw [dct_of_eq_zero ha, dct_of_eq_zero hc, div_mul_div_comm, one_mul,
           mul_self_sqrt (Nat.cast_nonneg n)]
-      rw [Finset.sum_congr rfl fun i _ => h i, if_pos hac, Finset.sum_const, Finset.card_univ,
+      rw [Finset.sum_congr rfl fun i _ => h i, ite_eq_left hac, Finset.sum_const, Finset.card_univ,
         Fintype.card_fin, nsmul_eq_mul, mul_one_div_cancel hn]
     · have hac : a ≠ c := fun h => hc (h ▸ ha)
       have h : ∀ i : Fin n, dct n a i * dct n c i
           = 1 / √(n : ℝ) * (√(2 / (n : ℝ)) * cos (π * (c : ℕ) * ((i : ℕ) + 1 / 2) / n)) :=
         fun i => by rw [dct_of_eq_zero ha, dct_of_ne_zero hc]
-      rw [Finset.sum_congr rfl fun i _ => h i, if_neg hac, ← Finset.mul_sum, ← Finset.mul_sum,
+      rw [Finset.sum_congr rfl fun i _ => h i, ite_eq_right hac, ← Finset.mul_sum, ← Finset.mul_sum,
         hzero c hc, mul_zero, mul_zero]
   · by_cases hc : (c : ℕ) = 0
     · have hac : a ≠ c := fun h => ha (h ▸ hc)
       have h : ∀ i : Fin n, dct n a i * dct n c i
           = √(2 / (n : ℝ)) * cos (π * (a : ℕ) * ((i : ℕ) + 1 / 2) / n) * (1 / √(n : ℝ)) :=
         fun i => by rw [dct_of_ne_zero ha, dct_of_eq_zero hc]
-      rw [Finset.sum_congr rfl fun i _ => h i, if_neg hac, ← Finset.sum_mul, ← Finset.mul_sum,
+      rw [Finset.sum_congr rfl fun i _ => h i, ite_eq_right hac, ← Finset.sum_mul, ← Finset.mul_sum,
         hzero a ha, mul_zero, zero_mul]
     · have h : ∀ i : Fin n, dct n a i * dct n c i
           = 2 / (n : ℝ) * (cos (π * (a : ℕ) * ((i : ℕ) + 1 / 2) / n)
@@ -60,13 +60,13 @@ theorem dct_mul_transpose (n : ℕ) : dct n * (dct n).transpose = 1 := by
         cosSum_eq_zero (by omega) (by omega) (by omega)
       rw [Finset.sum_congr rfl fun i _ => h i, ← Finset.mul_sum, sum_cos_mul_cos, hplus, add_zero]
       by_cases hac : a = c
-      · rw [if_pos hac, hac, sub_self, cosSum_zero]
+      · rw [ite_eq_left hac, hac, sub_self, cosSum_zero]
         calc 2 / (n : ℝ) * ((n : ℝ) / 2) = (n : ℝ) / n := by ring
           _ = 1 := div_self hn
       · have hval : (a : ℕ) ≠ (c : ℕ) := fun h => hac (Fin.ext h)
         have hminus : cosSum n ((a : ℕ) - (c : ℕ) : ℤ) = 0 :=
           cosSum_eq_zero (by omega) (by omega) (by omega)
-        rw [if_neg hac, hminus, zero_div, mul_zero]
+        rw [ite_eq_right hac, hminus, zero_div, mul_zero]
 
 /-- Row and column zero of the Gram matrix of `B - J_n` vanish. -/
 theorem dct_gram_of_eq_zero {n : ℕ} {a c : Fin n} (h : (a : ℕ) = 0 ∨ (c : ℕ) = 0) :
@@ -136,7 +136,7 @@ theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
   · subst h0
     simp
   have hn : (0 : ℝ) < n := by exact_mod_cast hpos
-  obtain ⟨y, hy⟩ : ∃ y : Fin n → ℝ, y = fun a => if (a : ℕ) = 0 then 0 else x a := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y : Fin n → ℝ, y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a := ⟨_, rfl⟩
   have hexp : ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2
       = ∑ a, ∑ c, x a * x c
           * ∑ i, (dct n a i ^ 2 - 1 / (n : ℝ)) * (dct n c i ^ 2 - 1 / (n : ℝ)) := by
@@ -157,12 +157,12 @@ theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
     by_cases ha : (a : ℕ) = 0
     · have hya : y a = 0 := by
         rw [hy]
-        exact if_pos ha
+        exact ite_eq_left ha
       rw [hya, Finset.sum_eq_zero fun c _ => by rw [dct_gram_of_eq_zero (Or.inl ha), mul_zero]]
       ring
     · have hya : y a = x a := by
         rw [hy]
-        exact if_neg ha
+        exact ite_eq_right ha
       have hterm : ∀ c : Fin n, x a * x c
             * ∑ i, (dct n a i ^ 2 - 1 / (n : ℝ)) * (dct n c i ^ 2 - 1 / (n : ℝ))
           = (y a * (if a = c then y c else 0) - y a * (if c = reflect a then y c else 0))
@@ -170,22 +170,22 @@ theorem dct_sum_sq_transpose_le (n : ℕ) (x : Fin n → ℝ) :
         by_cases hc : (c : ℕ) = 0
         · have hyc : y c = 0 := by
             rw [hy]
-            exact if_pos hc
+            exact ite_eq_left hc
           rw [dct_gram_of_eq_zero (Or.inr hc), hyc]
           simp
         · have hyc : y c = x c := by
             rw [hy]
-            exact if_neg hc
+            exact ite_eq_right hc
           have hiff : (a : ℕ) + c = n ↔ c = reflect a := by
             have := a.isLt
-            rw [Fin.ext_iff, val_reflect, if_neg ha]
+            rw [Fin.ext_iff, val_reflect, ite_eq_right ha]
             omega
           rw [dct_gram ha hc, hya, hyc]
           simp only [hiff]
           split_ifs <;> ring
       rw [Finset.sum_congr rfl fun c _ => hterm c, ← Finset.sum_div, Finset.sum_sub_distrib,
         ← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_ite_eq, Finset.sum_ite_eq',
-        if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _), sq]
+        ite_eq_left (Finset.mem_univ _), ite_eq_left (Finset.mem_univ _), sq]
   have hswap : ∑ a, y (reflect a) ^ 2 = ∑ a, y a ^ 2 :=
     Equiv.sum_comp (Function.Involutive.toPerm reflect (reflect_involutive n)) (fun a => y a ^ 2)
   have hbound : ∑ a, (y a ^ 2 - y a * y (reflect a)) ≤ 2 * ∑ a, y a ^ 2 := by

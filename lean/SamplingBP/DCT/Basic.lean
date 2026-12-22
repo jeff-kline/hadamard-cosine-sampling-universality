@@ -23,11 +23,11 @@ noncomputable def dct (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
 
 theorem dct_of_eq_zero {n : ℕ} {a : Fin n} (ha : (a : ℕ) = 0) (i : Fin n) :
     dct n a i = 1 / √(n : ℝ) := by
-  simp only [dct, Matrix.of_apply, if_pos ha]
+  simp only [dct, Matrix.of_apply, ite_eq_left ha]
 
 theorem dct_of_ne_zero {n : ℕ} {a : Fin n} (ha : (a : ℕ) ≠ 0) (i : Fin n) :
     dct n a i = √(2 / (n : ℝ)) * cos (π * (a : ℕ) * ((i : ℕ) + 1 / 2) / n) := by
-  simp only [dct, Matrix.of_apply, if_neg ha]
+  simp only [dct, Matrix.of_apply, ite_eq_right ha]
 
 /-- The first inequality of (S) for the DCT-II, with `K = √2`. -/
 theorem abs_dct_le (n : ℕ) (a i : Fin n) : |dct n a i| ≤ √2 / √(n : ℝ) := by

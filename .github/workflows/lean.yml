@@ -52,5 +52,5 @@ jobs:
             echo "non-standard axiom in the report"; grep -o 'depends on axioms: \[[^]]*\]' axioms-joined.txt | sort | uniq -c; if [ $strict = 1 ]; then exit 1; fi
           fi
           if grep -qi 'error' axioms.txt; then echo "axiom report has errors"; exit 1; fi
-          echo "declarations reported: $(grep -c "^'" axioms-joined.txt)"
+          echo "axiom report lines: $(grep -c -E "depends on axioms|does not depend" axioms.txt)"
           if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
