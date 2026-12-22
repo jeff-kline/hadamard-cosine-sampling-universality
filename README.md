@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Draft for version 1.0.0, 21 December 2026. It has no tag, archive or DOI. The proofs passed process-separated AI reviews; they are not independent expert peer review, and admission is a release decision, not peer review. [Release plan](audit/RELEASE-PLAN.md)
+**Status.** Release candidate for version 1.0.0, 22 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 A recurring question in compressed sensing is when structured measurements recover sparse signals as well as Gaussian measurements. We give a simple geometric characterization for Hadamard and cosine transforms.
 

@@ -47,7 +47,7 @@
 
 \title{\vspace{-2.15em}\bfseries A geometric criterion for universality in Hadamard and cosine sampling}
 \author{Jeffery Kline}
-\date{December 21, 2026\\[3pt]\small Draft}
+\date{December 22, 2026\\[3pt]\small Draft}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
@@ -141,18 +141,18 @@ The two exceptional row correlations, the joint sign-pattern frequencies and the
   res/.style={box, fill=ink!8, line width=.8pt},
   lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt},
   arr/.style={->, draw=ink, line width=.6pt}]
-\node[res, text width=3.3cm] (dct) at (1.85,0) {\textbf{Corollary 10.1} (\S10)\\ the DCT-II satisfies (S)};
-\node[box, text width=8.4cm] (set) at (8.3,0) {\textbf{Setting} (\S2)\\ entry bounds (S); the cosine $\gamma_n=\|H\sigma\|_\infty/\sqrt n$};
-\node[res, text width=3.3cm] (B) at (1.85,-2.0) {\textbf{Theorem B} (\S\S4, 9)\\ computations; strongly convex regression; LASSO value and fit};
-\node[box, text width=7.6cm] (eng) at (8.2,-2.0) {\textbf{Engine} (\S\S3--4)\\ one reused row mask gives Gaussian limits; every fixed computation then has the same limiting law as with a uniformly rotated projection, exactly when $\gamma_n\to0$};
-\node[box, text width=3.3cm] (gap) at (14.75,-2.0) {\textbf{Spectral bound} (\S5)\\ the measured rows stay uniformly injective on the support};
-\node[box, text width=3.3cm] (conv) at (1.85,-4.6) {\emph{Converse} (\S7.4)\\ by orthogonality alone: omitting a row aligned with $\sigma$ lowers $\|\cdot\|_1$};
-\node[box, text width=3.6cm] (up) at (5.95,-4.6) {\emph{Above the curve} (\S\S7.2--7.3)\\ in the measured rows, a witness from the engine approximates a dual certificate};
-\node[box, text width=3.6cm] (down) at (10.3,-4.6) {\emph{Below the curve} (\S\S7.2--7.3)\\ in the unmeasured rows, a complementary witness lowers $\|\cdot\|_1$};
-\node[box, text width=3.3cm] (rep) at (14.75,-4.6) {\textbf{Reserve repair} (\S6)\\ spare rows make an approximate certificate exact};
-\node[res, text width=9.6cm] (A) at (8.4,-7.0) {\textbf{Theorem A} (\S7)\\ the Gaussian transition holds off the curve exactly when $\gamma_n\to0$};
-\node[res, text width=5.9cm] (C) at (5.3,-9.0) {\textbf{Theorem C} (\S8)\\ one aligned row: thresholds $d_+<\Delta<d_-$ when it is measured or omitted};
-\node[res, text width=6.2cm] (D) at (12.1,-9.0) {\textbf{Theorem D} (\S11, Appendices A--B)\\ two aligned rows: equal cosines and pattern frequencies, different thresholds};
+\node[res, text width=3.3cm] (dct) at (1.85,0) {\textbf{Corollary 10.1} ($\S$10)\\ the DCT-II satisfies (S)};
+\node[box, text width=8.4cm] (set) at (8.3,0) {\textbf{Setting} ($\S$2)\\ entry bounds (S); the cosine $\gamma_n=\|H\sigma\|_\infty/\sqrt n$};
+\node[res, text width=3.3cm] (B) at (1.85,-2.0) {\textbf{Theorem B} ($\S\S$4, 9)\\ computations; strongly convex regression; LASSO value and fit};
+\node[box, text width=7.6cm] (eng) at (8.2,-2.0) {\textbf{Engine} ($\S\S$3--4)\\ one reused row mask gives Gaussian limits; every fixed computation then has the same limiting law as with a uniformly rotated projection, exactly when $\gamma_n\to0$};
+\node[box, text width=3.3cm] (gap) at (14.75,-2.0) {\textbf{Spectral bound} ($\S$5)\\ the measured rows stay uniformly injective on the support};
+\node[box, text width=3.3cm] (conv) at (1.85,-4.6) {\emph{Converse} ($\S$7.4)\\ by orthogonality alone: omitting a row aligned with $\sigma$ lowers $\|\cdot\|_1$};
+\node[box, text width=3.6cm] (up) at (5.95,-4.6) {\emph{Above the curve} ($\S\S$7.2--7.3)\\ in the measured rows, a witness from the engine approximates a dual certificate};
+\node[box, text width=3.6cm] (down) at (10.3,-4.6) {\emph{Below the curve} ($\S\S$7.2--7.3)\\ in the unmeasured rows, a complementary witness lowers $\|\cdot\|_1$};
+\node[box, text width=3.3cm] (rep) at (14.75,-4.6) {\textbf{Reserve repair} ($\S$6)\\ spare rows make an approximate certificate exact};
+\node[res, text width=9.6cm] (A) at (8.4,-7.0) {\textbf{Theorem A} ($\S$7)\\ the Gaussian transition holds off the curve exactly when $\gamma_n\to0$};
+\node[res, text width=5.9cm] (C) at (5.3,-9.0) {\textbf{Theorem C} ($\S$8)\\ one aligned row: thresholds $d_+<\Delta<d_-$ when it is measured or omitted};
+\node[res, text width=6.2cm] (D) at (12.1,-9.0) {\textbf{Theorem D} ($\S$11, Appendices A--B)\\ two aligned rows: equal cosines and pattern frequencies, different thresholds};
 \draw[arr] (dct) -- (set);
 \draw[arr] (set.south -| eng.north) -- (eng);
 \draw[arr] (set.east) -| node[lab, pos=.72] {entry bound only} (gap.north);

@@ -2,16 +2,18 @@
 
 Current verdict: NOT YET ADMITTED
 
-21 December 2026. This is the release candidate draft for version 1.0.0 of *A geometric criterion for universality in Hadamard and cosine sampling*. The author approved the following on 21 December 2026 ([approved text](audit/approved-prose-2026-12-21.md)):
+22 December 2026. This is the release candidate for version 1.0.0 of *A geometric criterion for universality in Hadamard and cosine sampling*. The author approved the following on 21 December 2026 ([approved text](audit/approved-prose-2026-12-21.md)):
 - the title;
 - the abstract, which is also the README introduction;
 - the repository name.
+
+On 22 December 2026 the author approved the introduction pass (definitions before Theorems A and B, the numbered questions, the opening of Theorem D and the paragraph before it), the fixes from claims check 4 and the Theorem B wording, recorded in the same file.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (searches not performed are listed below) | See below. |
 | A1 · Claims and verification | PASS (pending final rerun at freeze) | See below. |
-| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF reproducibly; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI are pending. [Verification](VERIFICATION.md) |
+| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF reproducibly; `make lean` rebuilds the Lean project and compares its axiom report with the one pinned from CI; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI are pending. [Verification](VERIFICATION.md) |
 
 **P1.** A logged rescan on 21 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) refreshed an earlier screen made the same day. It covered:
 - GitHub repositories and code, with a passing positive control;
@@ -44,7 +46,9 @@ The Weil bound is cited to Lidl and Niederreiter, Theorem 5.41. That theorem num
 - **Examinations of the frozen source** ([reports](audit/exams/README.md)). Two process-separated AI examinations, each an initial attack sealed before a proof audit. Exam A covered Theorems A and B, the one-row thresholds and the DCT-II. Exam B covered the two-row separation, including a blind computation of its leading coefficient. Both passed. Their corrections are applied in the paper.
 - **End-to-end audit of the assembled paper** ([report](audit/reports/e2e-manuscript-audit.md)). It found no mathematical error and no gap. It found one overclaim, the model in Theorem B(ii), plus wording and reference fixes.
 - **Citation audit** against the source documents ([report](audit/reports/citations.md)). It corrected the attributions to Gorini, Jones, Kunisky and Pesenti, to Dudeja, Sen and Lu, to Donoho and Tanner, and to Jiang and Jiang and Xu.
-- **Fixes and rechecks.** The fixes are listed in the [fix log](audit/reports/fix-log.md). Cold rechecks: [recheck](audit/reports/fix-recheck-1.md), [claims check 1](audit/reports/claims-check-1.md), [claims check 2](audit/reports/claims-check-2.md).
+- **Fixes and rechecks.** The fixes are listed in the [fix log](audit/reports/fix-log.md). Cold rechecks: [recheck](audit/reports/fix-recheck-1.md) and claims checks [1](audit/reports/claims-check-1.md), [2](audit/reports/claims-check-2.md), [3](audit/reports/claims-check-3.md), [4](audit/reports/claims-check-4.md) and [5](audit/reports/claims-check-5.md). The last two checked the introduction changes of 22 December; the second of them found nothing that must be fixed.
+- **Lean formalization.** Two cold statement-fidelity audits ([S-01](audit/lean-fidelity-S-01.md), [DML-01](audit/lean-fidelity-DML-01.md)) found nothing that must be fixed. Three rounds of a cold check of every sentence that describes the formalization ended with a round that found nothing that must be fixed ([report](audit/lean-prose-check.md); rounds [1](audit/lean-prose-check-r1.md) and [2](audit/lean-prose-check-r2.md)). The CI evidence is in [Verification](VERIFICATION.md).
+- **Fonts.** Figure 1 had one Type 3 bitmap font from text-mode section signs; they are now set in math mode, and every font in the PDF is Type 1.
 
 **Obstacle and reach.**
 - **Obstacle: CITED.**
