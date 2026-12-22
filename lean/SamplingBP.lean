@@ -1,1 +1,3 @@
-import SamplingBP.Basic
+module
+
+public import SamplingBP.Basic
