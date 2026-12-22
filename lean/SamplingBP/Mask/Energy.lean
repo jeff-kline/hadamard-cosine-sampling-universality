@@ -65,9 +65,9 @@ theorem fact_single_add (b : σ) (α : σ →₀ ℕ) :
   unfold fact
   rw [← mul_prod_erase univ _ (mem_univ b),
     ← mul_prod_erase univ (fun i => ((α i).factorial : ℝ)) (mem_univ b)]
-  have hb : (Finsupp.single b 1 + α) b = α b + 1 := by
+  have hb : (Finsupp.single b 1 + α : σ →₀ ℕ) b = α b + 1 := by
     rw [Finsupp.add_apply, Finsupp.single_eq_same, add_comm]
-  have hrest : ∏ i ∈ univ.erase b, (((Finsupp.single b 1 + α) i).factorial : ℝ)
+  have hrest : ∏ i ∈ univ.erase b, (((Finsupp.single b 1 + α : σ →₀ ℕ) i).factorial : ℝ)
       = ∏ i ∈ univ.erase b, ((α i).factorial : ℝ) := by
     refine prod_congr rfl fun i hi => ?_
     rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (ne_of_mem_erase hi), zero_add]
@@ -97,7 +97,7 @@ theorem bracket_comm (p q : MvPolynomial σ ℝ) : bracket p q = bracket q p := 
   classical
   rw [bracket_eq_sum p q (p.support ∪ q.support) subset_union_left subset_union_right,
     bracket_eq_sum q p (p.support ∪ q.support) subset_union_right subset_union_left]
-  exact sum_congr rfl fun α _ => by ring
+  exact sum_congr rfl fun α _ => le_of_eq (by ring)
 
 theorem bracket_add_left (p q r : MvPolynomial σ ℝ) :
     bracket (p + q) r = bracket p r + bracket q r := by
@@ -142,7 +142,7 @@ theorem energy_eq_sum (p : MvPolynomial σ ℝ) (s : Finset (σ →₀ ℕ)) (hp
     energy p = ∑ α ∈ s, fact α * p.coeff α ^ 2 := by
   unfold energy
   rw [bracket_eq_sum p p s hp hp]
-  exact sum_congr rfl fun α _ => by ring
+  exact sum_congr rfl fun α _ => le_of_eq (by ring)
 
 theorem energy_nonneg (p : MvPolynomial σ ℝ) : 0 ≤ energy p := by
   rw [energy_eq_sum p p.support Subset.rfl]
@@ -170,9 +170,9 @@ theorem bracket_sq_le (p q : MvPolynomial σ ℝ) : bracket p q ^ 2 ≤ energy p
   rw [bracket_eq_sum p q (p.support ∪ q.support) subset_union_left subset_union_right,
     energy_eq_sum p (p.support ∪ q.support) subset_union_left,
     energy_eq_sum q (p.support ∪ q.support) subset_union_right]
-  refine sum_sq_le_sum_mul_sum_of_sq_eq_mul _
+  refine sum_sq_le_sum_mul_sum_of_sq_le_mul _
     (fun α _ => mul_nonneg (fact_pos α).le (sq_nonneg _))
-    (fun α _ => mul_nonneg (fact_pos α).le (sq_nonneg _)) fun α _ => by ring
+    (fun α _ => mul_nonneg (fact_pos α).le (sq_nonneg _)) fun α _ => le_of_eq (by ring)
 
 /-- Multiplication by `X b` is adjoint to the partial derivative in `b`. -/
 theorem bracket_X_mul (b : σ) (p q : MvPolynomial σ ℝ) :
