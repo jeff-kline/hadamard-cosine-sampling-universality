@@ -1,0 +1,16 @@
+name = "sampling_bp"
+version = "1.1.0"
+defaultTargets = ["SamplingBP"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Same Lean and Mathlib pair as the strong-freeness formalization (DOI 10.5281/zenodo.25382985).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SamplingBP"
