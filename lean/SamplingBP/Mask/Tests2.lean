@@ -2,6 +2,7 @@ module
 
 public import SamplingBP.Mask.Crossed
 public import SamplingBP.Mask.Collision
+public import SamplingBP.Mask.Tests
 
 /-!
 # Small instances for the crossed term and for collision deletion

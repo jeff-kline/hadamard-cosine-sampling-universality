@@ -52,7 +52,10 @@ theorem exists_perm_of_tupleCount_eq (f g : Fin d → σ) (h : tupleCount f = tu
     ∃ π : Equiv.Perm (Fin d), g = f ∘ π := by
   classical
   have hcard : ∀ s, Fintype.card {k // g k = s} = Fintype.card {k // f k = s} := fun s => by
-    rw [Fintype.card_subtype, Fintype.card_subtype, ← tupleCount_apply, ← tupleCount_apply, h]
+    have hs := DFunLike.congr_fun h s
+    rw [tupleCount_apply, tupleCount_apply] at hs
+    rw [Fintype.card_subtype, Fintype.card_subtype]
+    exact hs.symm
   refine ⟨Equiv.ofFiberEquiv fun s => Fintype.equivOfCardEq (hcard s), funext fun k => ?_⟩
   exact (Equiv.ofFiberEquiv_map (fun s => Fintype.equivOfCardEq (hcard s)) k).symm
 
@@ -108,7 +111,7 @@ theorem fact_mul_coeff_sum_X_pow [DecidableEq σ] (d : ℕ) (α : σ →₀ ℕ)
             (add_tsub_cancel_of_le (Finsupp.single_le_iff.mpr hpos)).symm⟩
         have hsum : ∑ s, (Finsupp.single a 1 + β : σ →₀ ℕ) s = (∑ s, β s) + 1 := by
           simp only [Finsupp.add_apply, sum_add_distrib, Finsupp.single_apply, sum_ite_eq,
-            mem_univ, if_true]
+            mem_univ, ite_true]
           rw [add_comm]
         have hval : (Finsupp.single a 1 + β : σ →₀ ℕ) a = β a + 1 := by
           rw [Finsupp.add_apply, Finsupp.single_eq_same, add_comm]
@@ -230,9 +233,11 @@ theorem toPoly_unit [DecidableEq σ] (a : σ) :
     toPoly (fun f : Fin 1 → σ => if f 0 = a then (1 : ℝ) else 0) = X a := by
   unfold toPoly
   rw [sum_eq_single fun _ => a]
-  · rw [ite_eq_left rfl, X, tupleCount, Fin.sum_univ_one]
+  · dsimp only
+    rw [ite_eq_left rfl, X, tupleCount, Fin.sum_univ_one]
   · intro f _ hf
     have h0 : f 0 ≠ a := fun h => hf (funext fun k => by rw [Subsingleton.elim k 0, h])
+    dsimp only
     rw [ite_eq_right h0, monomial_zero]
   · exact fun h => absurd (mem_univ _) h
 
@@ -254,6 +259,7 @@ theorem pderiv_toPoly [DecidableEq σ] (A : (Fin (d + 1) → σ) → ℝ) (hA : 
             = tupleCount (Fin.cons a f : Fin (d + 1) → σ) := by
           rw [tupleCount_cons, tupleCount_cons, tupleCount_comp]
         obtain ⟨ρ, hρ⟩ := exists_perm_of_tupleCount_eq _ _ hcf.symm
+        change A (Fin.cons a (f ∘ π)) = A (Fin.cons a f)
         rw [hρ]
         exact hA ρ _) f0
     rw [coeff_toPoly] at hR
@@ -267,7 +273,8 @@ theorem pderiv_toPoly [DecidableEq σ] (A : (Fin (d + 1) → σ) → ℝ) (hA : 
       exact sum_congr rfl fun f _ => by rw [mul_ite, mul_zero]
     rw [hcount, hscale]
     refine mul_left_cancel₀ (fact_pos (tupleCount f0)).ne' ?_
-    rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, ← hg0, hfact] at hL
+    rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, hfact] at hL
+    dsimp only at hR
     rw [← hg0] at hR
     linear_combination hL - ((d : ℝ) + 1) * hR
   · have hR : (∑ f : Fin d → σ, if tupleCount f = α
