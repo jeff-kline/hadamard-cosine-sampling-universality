@@ -57,3 +57,7 @@ Wording as shown to the author in the session on 22 December 2026 (copy in the c
 4. "spreads each remaining base row almost evenly over the base rows" -> "gives each remaining base row correlations of order $m^{-1/2}$ with every base row".
 5. "(Q3) Maleki et al., for semi-random designs," -> "(Q3) Maleki et al., in a 2026 survey, for semi-random designs,".
 Coordinator correction to item 4, reported to the author: $m^{-1/2}$ -> $n^{-1/2}$, because in Section 1 $m$ is the number of measured rows; here $n=2m$ with $m$ the base order of Section 11, so the bound is the same.
+
+## Approved 22 December 2026: Theorem B wording (author: "1 > yes")
+
+Theorem B: "the span of independently sampled rows of $U$" -> "the span of sampled rows of $U$" (fixed-count sampling draws rows without replacement, so they are not independent).
