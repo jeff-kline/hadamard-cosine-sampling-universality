@@ -234,9 +234,10 @@ theorem prob_bernoulli_card_dev_le {p t : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) 
     · have he : (fun T : Finset (Fin n) => i ∈ T ∧ j ∈ T) = fun T => i ∈ T := by
         funext T
         simp [h]
-      rw [he, hw, prob_mem_bernoulli, if_pos h]
-      ring
-    · rw [hw, prob_mem_mem_bernoulli p h, if_neg h, add_zero]
+      rw [he, hw, prob_mem_bernoulli]
+      simp [h]
+    · rw [hw, prob_mem_mem_bernoulli p h]
+      simp [h]
   have hm2 : ∑ T, w T * (T.card : ℝ) ^ 2 = n * (n * p ^ 2 + (p - p ^ 2)) := by
     calc ∑ T, w T * (T.card : ℝ) ^ 2
         = ∑ T, ∑ i, ∑ j, w T * (if i ∈ T ∧ j ∈ T then (1 : ℝ) else 0) := by
@@ -258,6 +259,7 @@ theorem prob_bernoulli_card_dev_le {p t : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) 
             simp [Finset.sum_add_distrib]
           rw [Finset.sum_congr rfl fun i _ => hrow i]
           simp
+          ring
   have hvar : ∑ T, w T * ((T.card : ℝ) - n * p) ^ 2 = n * p * (1 - p) := by
     have hexp : ∀ T : Finset (Fin n), w T * ((T.card : ℝ) - n * p) ^ 2
         = w T * (T.card : ℝ) ^ 2 - 2 * (n * p) * (w T * (T.card : ℝ)) + (n * p) ^ 2 * w T :=
@@ -354,7 +356,8 @@ theorem TransformSeq.diffuse_iff_tendsto_gamma (A : TransformSeq) :
   have hg : ∀ j (ε : ℝ), A.gamma j ≤ ε ↔ ∀ a, |A.rowCorr j a| ≤ ε * Real.sqrt (A.n j) := by
     intro j ε
     unfold TransformSeq.gamma
-    rw [div_le_iff₀ (hsqrt j), Finset.sup'_le_iff]
+    rw [div_le_iff₀ (hsqrt j)]
+    refine (Finset.sup'_le_iff _ _).trans ?_
     simp
   have hg0 : ∀ j, 0 ≤ A.gamma j := by
     intro j
