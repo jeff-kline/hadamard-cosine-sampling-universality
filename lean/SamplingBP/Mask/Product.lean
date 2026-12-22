@@ -41,7 +41,7 @@ theorem sum_antidiagonal_fact_div [DecidableEq σ] (γ : σ →₀ ℕ) :
       (fun g => (Finsupp.equivFunOnFinite.symm g, γ - Finsupp.equivFunOnFinite.symm g))
       ?_ ?_ ?_ ?_ ?_
     · intro x hx
-      rw [mem_antidiagonal] at hx
+      rw [HasAntidiagonal.mem_antidiagonal] at hx
       rw [Fintype.mem_piFinset]
       intro i
       rw [mem_range, ← hx, Finsupp.add_apply]
@@ -51,10 +51,10 @@ theorem sum_antidiagonal_fact_div [DecidableEq σ] (γ : σ →₀ ℕ) :
       have hle : Finsupp.equivFunOnFinite.symm g ≤ γ := fun i => by
         have := mem_range.mp (hg i)
         exact Nat.le_of_lt_succ this
-      rw [mem_antidiagonal]
+      rw [HasAntidiagonal.mem_antidiagonal]
       exact add_tsub_cancel_of_le hle
     · intro x hx
-      rw [mem_antidiagonal] at hx
+      rw [HasAntidiagonal.mem_antidiagonal] at hx
       have h1 : Finsupp.equivFunOnFinite.symm ⇑x.1 = x.1 := Finsupp.equivFunOnFinite_symm_coe x.1
       refine Prod.ext h1 ?_
       change γ - Finsupp.equivFunOnFinite.symm ⇑x.1 = x.2
@@ -62,14 +62,15 @@ theorem sum_antidiagonal_fact_div [DecidableEq σ] (γ : σ →₀ ℕ) :
     · intro g _
       rfl
     · intro x hx
-      rw [mem_antidiagonal] at hx
+      rw [HasAntidiagonal.mem_antidiagonal] at hx
       unfold fact
       rw [← prod_mul_distrib, ← prod_div_distrib]
       refine prod_congr rfl fun i _ => ?_
       have hi : x.1 i + x.2 i = γ i := by rw [← hx, Finsupp.add_apply]
       have h2 : x.2 i = γ i - x.1 i := by omega
       rw [h2, Nat.cast_choose ℝ (by omega : x.1 i ≤ γ i)]
-  rw [hsum, ← prod_univ_sum, ← prod_pow_eq_pow_sum]
+  rw [hsum, ← prod_univ_sum (fun i => range (γ i + 1)) (fun i k => ((γ i).choose k : ℝ)),
+    ← prod_pow_eq_pow_sum]
   refine prod_congr rfl fun i _ => ?_
   rw [← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow, Nat.cast_ofNat]
 
@@ -100,13 +101,13 @@ theorem energy_mul_le (p q : MvPolynomial σ ℝ) (D : ℕ) (hD : p.totalDegree 
       simp only [Finsupp.add_apply, sum_add_distrib]
       exact le_trans (add_le_add h1 h2) hD
     have hsub : (P.filter fun x => x.1 + x.2 = γ) ⊆ antidiagonal γ := fun x hx =>
-      mem_antidiagonal.mpr (mem_filter.mp hx).2
+      HasAntidiagonal.mem_antidiagonal.mpr (mem_filter.mp hx).2
     have hcoeff : (p * q).coeff γ = ∑ x ∈ P with x.1 + x.2 = γ, p.coeff x.1 * q.coeff x.2 := by
       rw [coeff_mul]
       symm
       refine sum_subset hsub fun x hx hnot => ?_
       by_contra h
-      refine hnot (mem_filter.mpr ⟨?_, mem_antidiagonal.mp hx⟩)
+      refine hnot (mem_filter.mpr ⟨?_, HasAntidiagonal.mem_antidiagonal.mp hx⟩)
       exact mem_product.mpr ⟨mem_support_iff.mpr (left_ne_zero_of_mul h),
         mem_support_iff.mpr (right_ne_zero_of_mul h)⟩
     have hw0 : ∀ x : (σ →₀ ℕ) × (σ →₀ ℕ), 0 ≤ fact γ / (fact x.1 * fact x.2) := fun x =>
