@@ -1,8 +1,8 @@
 module
 
 public import SamplingBP.Diagram
-public import SamplingBP.Aux.Orthogonal
-public import SamplingBP.Aux.Prob
+public import SamplingBP.Helpers.Orthogonal
+public import SamplingBP.Helpers.Prob
 
 /-!
 # The finite obstruction and the analytic inputs of the converse

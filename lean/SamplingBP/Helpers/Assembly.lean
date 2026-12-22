@@ -1,7 +1,7 @@
 module
 
 public import SamplingBP.Diagram
-public import SamplingBP.Aux.Prob
+public import SamplingBP.Helpers.Prob
 
 /-!
 # From the finite obstruction to the phase diagram (§7.4)

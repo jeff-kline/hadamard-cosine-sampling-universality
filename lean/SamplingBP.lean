@@ -10,6 +10,6 @@ public import SamplingBP.Lemmas
 public import SamplingBP.Variance
 public import SamplingBP.Statements
 public import SamplingBP.Theorems
-public import SamplingBP.Aux.Orthogonal
-public import SamplingBP.Aux.Prob
-public import SamplingBP.Aux.Assembly
+public import SamplingBP.Helpers.Orthogonal
+public import SamplingBP.Helpers.Prob
+public import SamplingBP.Helpers.Assembly

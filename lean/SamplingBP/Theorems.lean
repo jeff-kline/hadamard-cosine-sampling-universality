@@ -2,7 +2,7 @@ module
 
 public import SamplingBP.Lemmas
 public import SamplingBP.Statements
-public import SamplingBP.Aux.Assembly
+public import SamplingBP.Helpers.Assembly
 
 /-!
 # Headline theorems
