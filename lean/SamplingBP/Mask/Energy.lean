@@ -6,8 +6,8 @@ public import Mathlib
 # Factorial-weighted coefficient bracket on multivariate polynomials
 
 A self-contained pilot for the reused-mask estimate. For polynomials `p`, `q` over a finite set of
-labels we set `[p, q] = ∑ α, α! * p_α * q_α` and `E p = [p, p]`. No link with the definitions of
-the paper is claimed here.
+labels we set `[p, q] = ∑ α, α! * p_α * q_α` and `E p = [p, p]`. The link with the paper's starred
+norm on symmetric tensors is proved in `SamplingBP/Mask/Tensor.lean` (`bracket_sum_toPoly`).
 -/
 
 @[expose] public section

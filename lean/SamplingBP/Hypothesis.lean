@@ -15,7 +15,8 @@ orientations, and the two orientations are proved equivalent.
 
 namespace SamplingBP
 
-/-- Hypothesis (S) with constants `K` and `L`. -/
+/-- Hypothesis (S) with constants `K` and `L`. The operator bound is stated in squared form, so a
+negative `L` acts as `|L|`; every use takes `L ≥ 0`. -/
 def EntryBounds {n : ℕ} (U : Matrix (Fin n) (Fin n) ℝ) (K L : ℝ) : Prop :=
   (∀ a i, |U a i| ≤ K / √(n : ℝ)) ∧
   (∀ x : Fin n → ℝ,

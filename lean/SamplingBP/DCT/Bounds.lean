@@ -130,7 +130,8 @@ theorem reflect_involutive (n : ℕ) : Function.Involutive (reflect (n := n)) :=
   split_ifs <;> omega
 
 /-- The quadratic form of `(B - J_n)(B - J_n)ᵀ` in terms of the reflection `a ↦ n - a`;
-`y` is `x` with the entry at index zero removed. -/
+`y` is `x` with the entry at index zero removed. The exactness results below are stated in this
+transposed orientation, which suffices because a matrix and its transpose have the same norm. -/
 theorem dct_sum_sq_transpose_eq {n : ℕ} {x y : Fin n → ℝ}
     (hy : y = fun a : Fin n => if (a : ℕ) = 0 then 0 else x a) :
     ∑ i, (∑ a, (dct n a i ^ 2 - 1 / (n : ℝ)) * x a) ^ 2

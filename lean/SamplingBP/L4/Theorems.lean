@@ -124,7 +124,9 @@ theorem sufficiency_of_inputs (A : TransformSeq) (hW : A.WitnessAbove) (hG : A.G
     (fun R S => Success (A.H j) (A.σ j) R S)
   nlinarith [sq_nonneg ε]
 
-/-- Strict failure below the curve, assuming the kernel witness alone. -/
+/-- Strict failure below the curve, assuming the kernel witness alone. This is a thin wrapper:
+`strictFailure_of_kernel_witness` (with `η = κ / 2`) applied to the input `WitnessBelow`, which
+carries all of the analytic content. -/
 theorem failure_below_of_input (A : TransformSeq) (hW : A.WitnessBelow) :
     ∀ ρ δ : ℝ, ρ ∈ Set.Ioo (0 : ℝ) 1 → δ ∈ Set.Ioo (0 : ℝ) 1 → δ < Delta ρ →
       Tendsto (fun j => A.failureProbBernoulli j δ ρ) atTop (𝓝 1) := by
