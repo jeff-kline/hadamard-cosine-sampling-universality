@@ -6,7 +6,7 @@ public import SamplingBP.BP
 public import SamplingBP.Masks
 public import SamplingBP.Curve
 public import SamplingBP.Diagram
-public import SamplingBP.Aux.Variance
+public import SamplingBP.Helpers.Variance
 public import SamplingBP.Lemmas
 public import SamplingBP.Variance
 public import SamplingBP.Statements

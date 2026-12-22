@@ -2,7 +2,7 @@ module
 
 public import SamplingBP.Diagram
 public import SamplingBP.Lemmas
-public import SamplingBP.Aux.Variance
+public import SamplingBP.Helpers.Variance
 
 /-!
 # The one-step diagnostic (§4.4 of the paper, the variance test for Theorem B(i))
