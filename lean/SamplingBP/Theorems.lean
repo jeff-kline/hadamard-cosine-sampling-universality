@@ -50,7 +50,7 @@ theorem diagnostic_iff_diffuse_bernoulli : DiagnosticIffDiffuseBernoulli := by
   unfold TransformSeq.DiagStatTendsToBernoulli
   refine (tendsto_prob_iff_tendsto_expect_sq (fun j => bernoulliWeight (A.n j) p)
     (fun j => diagStat (A.signedMatrix j)) p (fun j T => bernoulliWeight_nonneg hp' T)
-    (fun _ => sum_bernoulliWeight p) hf).trans ((tendsto_congr hm).trans ?_)
+    (fun _ => sum_bernoulliWeight p) hf).trans ((Filter.tendsto_congr hm).trans ?_)
   rw [A.diffuse_iff_tendsto_fourth hv]
   constructor
   · intro h

@@ -63,7 +63,7 @@ theorem sum_sum_mul_pair {n : ℕ} (g : Fin n → ℝ) (P : Fin n → Fin n → 
       ring
     · rw [h₂ a b hab]
       ring
-  simp only [h, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [h, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [sq, Finset.sum_mul_sum]
   simp only [Finset.mul_sum, sq]
 
@@ -108,7 +108,7 @@ theorem sq_mul_prob_le_expect_sq_dev {n : ℕ} (w : Finset (Fin n) → ℝ) (hw 
 
 theorem expect_sq_dev_le {n : ℕ} (w : Finset (Fin n) → ℝ) (hw : ∀ T, 0 ≤ w T)
     (hw1 : ∑ T, w T = 1) (f : Finset (Fin n) → ℝ) (d : ℝ) (hf : ∀ T, (f T - d) ^ 2 ≤ 1)
-    {ε : ℝ} (hε : 0 < ε) :
+    (ε : ℝ) :
     expect w (fun T => (f T - d) ^ 2) ≤ ε ^ 2 + prob w (fun T => ε ≤ |f T - d|) := by
   have hsum : ε ^ 2 = ∑ T, ε ^ 2 * w T := by rw [← Finset.mul_sum, hw1, mul_one]
   rw [hsum]
@@ -152,7 +152,7 @@ theorem tendsto_prob_iff_tendsto_expect_sq {n : ℕ → ℕ} (w f : ∀ j, Finse
       exact h1.trans (min_le_right _ _)
     have hev := (tendsto_order.1 (h _ hε)).2 (η / 4) (by linarith)
     filter_upwards [hev] with j hj
-    have := expect_sq_dev_le (w j) (hw j) (hw1 j) (f j) d (hf j) hε
+    have := expect_sq_dev_le (w j) (hw j) (hw1 j) (f j) d (hf j) (min 1 (η / 4))
     linarith
   · intro h ε hε
     have hb : ∀ j, prob (w j) (fun T => ε ≤ |f j T - d|)
@@ -313,8 +313,8 @@ theorem tendsto_fixedCount_msq_iff (n : ℕ → ℕ) (hn : Tendsto n atTop atTop
           rw [div_le_iff₀ (by linarith)]
           have := mul_nonneg (hs j) (sub_nonneg.2 hNj)
           nlinarith
-        have h3 : q j * (1 - q j) ≤ 1 :=
-          mul_le_one₀ (hq01 j).2 (sub_nonneg.2 (hq01 j).2) (by linarith [(hq01 j).1])
+        have h3 : q j * (1 - q j) ≤ 1 := by
+          nlinarith [(hq01 j).1, (hq01 j).2]
         have h4 : 0 ≤ ((n j : ℝ) * s j - 1) / ((n j : ℝ) - 1) :=
           div_nonneg (sub_nonneg.2 (hns j)) (by linarith)
         exact (mul_le_of_le_one_left h4 h3).trans h1

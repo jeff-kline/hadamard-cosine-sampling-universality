@@ -37,7 +37,7 @@ theorem sum_queryVec_sq (hn : 0 < n) {U : Matrix (Fin n) (Fin n) ℝ} (hU : IsOr
   have hrow : ∀ i, ∑ a, ∑ k, U a i * U a k = 1 := by
     intro i
     rw [Finset.sum_comm]
-    simp only [hcol, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [hcol, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   have hsum : ∑ a, (∑ i, U a i) ^ 2 = (n : ℝ) := by
     simp only [sq, Finset.sum_mul_sum]
     rw [Finset.sum_comm]
@@ -121,7 +121,7 @@ theorem exists_queryVec_eq_single (hn : 0 < n) (a : Fin n) :
     have h1 : (n : ℝ) * (1 / s) = s := by
       rw [← hss, mul_assoc, mul_one_div_cancel hs0.ne', mul_one]
     simp only [hwb, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      nsmul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [h1, hc, mul_sub, mul_one, mul_one_div_cancel hs0.ne']
   have hw2 : ∑ b, w b ^ 2 = 2 * c := by
     have h1 : (n : ℝ) * (1 / s) ^ 2 = 1 := by
@@ -131,12 +131,12 @@ theorem exists_queryVec_eq_single (hn : 0 < n) (a : Fin n) :
       rw [hwb]
       split_ifs <;> ring
     simp only [h2, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      nsmul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [h1, hc]
     ring
   have hδ : ∀ (b : Fin n) (X : Fin n → ℝ), ∑ k, (if b = k then (1 : ℝ) else 0) * X k = X b := by
     intro b X
-    simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   refine ⟨Matrix.of fun b i => (if b = i then 1 else 0) - w b * w i / c, ?_, ?_⟩
   · unfold IsOrthogonalMatrix
     ext b i
@@ -168,7 +168,7 @@ theorem exists_queryVec_eq_single (hn : 0 < n) (a : Fin n) :
         = 1 - w b / c * (s * c) := by
       have h1 : ∀ i, w b * w i / c = w b / c * w i := fun i => by ring
       simp only [Matrix.of_apply, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ,
-        if_true, h1]
+        ite_true, h1]
       rw [← Finset.mul_sum, hw1]
     rw [hsum]
     by_cases hc0 : c = 0
