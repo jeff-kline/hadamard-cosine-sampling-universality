@@ -267,3 +267,7 @@ This pass applies audit/reports/claims-check-3.md (verdict FIXES-NEEDED, one mus
 ## Pass 7 (coordinator, 21 Dec 2026)
 
 The author approved "in-sample prediction error" in the abstract. Applied to the paper abstract, the README introduction and the approved-prose record.
+
+## Pass 8 (coordinator, 21 Dec 2026): structure figure
+
+The author asked for a conceptual map of the paper. This pass adds Figure 1 (TikZ, placed after the Organization paragraph of Section 1). Its boxes and arrows follow the Dependencies paragraph and the section openings: §5 and §6 on the success route of Theorem A only; the failure route by the §7.2 witness; the converse by orthogonality alone; Theorem B from the engine, with no spectral input; Theorems C and D from the routes of Theorem A, D adding the channel lemma. The Organization paragraph and the README Paper section now point to the figure, and VERIFICATION lists tikz. Paper: 54 pages, no warnings. A cold check of the figure is required before the tag.

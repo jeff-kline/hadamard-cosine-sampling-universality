@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,array}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
 \usepackage[expansion=false]{microtype}
 \ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
 \definecolor{ink}{HTML}{184965}
@@ -113,7 +114,43 @@ Theorem~\ref{thm:D} is stated precisely in Section~\ref{sec:tworows}.
 
 \sub{Dependencies} The success sides of Theorems~\ref{thm:A}, \ref{thm:C} and~\ref{thm:D} use the spectral bound of Section~\ref{sec:gap} and the reserve repair of Section~\ref{sec:repair}. The failure sides below the curves do not use the spectral bound of Section~\ref{sec:gap}. For Theorem~\ref{thm:A} they use only the tensor evaluation and the Haar comparison (Sections~\ref{sec:tensors} and~\ref{sec:computations}) and the fixed-time witness of Section~\ref{sec:recovery}. The failure side of Theorem~\ref{thm:D} also uses the channel lemma of Appendix~\ref{app:channels}, and the failure of Theorem~\ref{thm:C} on inclusion at $r=1$ uses the empty-support repair of Section~\ref{sec:counts}. The necessity in Theorem~\ref{thm:A} uses only orthogonality. Theorem~\ref{thm:B} uses no spectral input: the LASSO part requires only the empty-support form of the reserve repair, proved directly in Section~\ref{sec:regression}. Sections~\ref{sec:gap} and~\ref{sec:repair} need only the entry bound $K/\sqrt n$. Theorems~\ref{thm:C} and~\ref{thm:D} require exact flatness, and Theorem~\ref{thm:D} uses Appendices~\ref{app:channels} and~\ref{app:separation}; the other results do not depend on them.
 
-\sub{Organization} Section~\ref{sec:setting} fixes the setting. Section~\ref{sec:tensors} proves the tensor evaluation lemma and the reuse of one mask, Section~\ref{sec:computations} the comparison with a Haar projection, Section~\ref{sec:gap} the spectral bound and Section~\ref{sec:repair} the reserve repair. Section~\ref{sec:recovery} proves Theorem~\ref{thm:A} for general matrices satisfying~\eqref{eq:S}, Section~\ref{sec:onerow} proves Theorem~\ref{thm:C}, Section~\ref{sec:regression} proves Theorem~\ref{thm:B}(ii), and Section~\ref{sec:dct} verifies~\eqref{eq:S} for the DCT-II. Section~\ref{sec:tworows} states Theorem~\ref{thm:D}, with proofs in the appendices. Section~\ref{sec:open} lists open problems.
+\sub{Organization} Section~\ref{sec:setting} fixes the setting. Section~\ref{sec:tensors} proves the tensor evaluation lemma and the reuse of one mask, Section~\ref{sec:computations} the comparison with a Haar projection, Section~\ref{sec:gap} the spectral bound and Section~\ref{sec:repair} the reserve repair. Section~\ref{sec:recovery} proves Theorem~\ref{thm:A} for general matrices satisfying~\eqref{eq:S}, Section~\ref{sec:onerow} proves Theorem~\ref{thm:C}, Section~\ref{sec:regression} proves Theorem~\ref{thm:B}(ii), and Section~\ref{sec:dct} verifies~\eqref{eq:S} for the DCT-II. Section~\ref{sec:tworows} states Theorem~\ref{thm:D}, with proofs in the appendices. Section~\ref{sec:open} lists open problems. Figure~\ref{fig:map} shows how the results depend on one another.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=5pt]},
+  box/.style={draw=ink, rounded corners=2pt, align=flush center, inner sep=4pt, line width=.5pt},
+  res/.style={box, fill=ink!8, line width=.8pt},
+  lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt},
+  arr/.style={->, draw=ink, line width=.6pt}]
+\node[box, text width=8.6cm] (set) at (6.2,0) {\textbf{Setting} (\S2)\\ entry bounds (S); the cosine $\gamma_n=\|H\sigma\|_\infty/\sqrt n$};
+\node[res, text width=3.7cm] (dct) at (14.6,0) {\textbf{Corollary 10.1} (\S10)\\ the DCT-II satisfies (S)};
+\node[box, text width=10.2cm] (eng) at (6.2,-1.75) {\textbf{Engine} (\S\S3--4)\\ one reused row mask gives Gaussian limits; every fixed computation then has the law of a uniformly rotated projection, exactly when $\gamma_n\to0$};
+\node[res, text width=3.7cm] (B) at (14.6,-1.75) {\textbf{Theorem B} (\S\S4, 9)\\ computations; strongly convex regression; LASSO value and fit};
+\node[box, text width=4.3cm] (up) at (1.9,-4.05) {\emph{Above the curve} (\S7.3)\\ a comparison vector is an approximate dual certificate};
+\node[box, text width=4.3cm] (down) at (7.2,-4.05) {\emph{Below the curve} (\S7.2)\\ the same vector gives a kernel direction that lowers $\|\cdot\|_1$};
+\node[box, text width=4.3cm] (conv) at (12.5,-4.05) {\emph{Converse} (\S7.4)\\ by orthogonality alone: omitting a row aligned with $\sigma$ opens a kernel direction that lowers $\|\cdot\|_1$};
+\node[box, text width=4.3cm] (gap) at (1.9,-5.9) {\textbf{Spectral bound} (\S5)\\ the measured rows stay uniformly injective on the support};
+\node[box, text width=4.3cm] (rep) at (1.9,-7.55) {\textbf{Reserve repair} (\S6)\\ spare rows make the certificate exact};
+\node[res, text width=9.2cm] (A) at (9.85,-7.55) {\textbf{Theorem A} (\S7)\\ the Gaussian transition holds off the curve exactly when $\gamma_n\to0$};
+\node[res, text width=6.2cm] (C) at (5.7,-9.6) {\textbf{Theorem C} (\S8)\\ one aligned row: thresholds $d_+<\Delta<d_-$ when it is measured or omitted};
+\node[res, text width=6.4cm] (D) at (12.75,-9.6) {\textbf{Theorem D} (\S11, Appendices A--B)\\ two aligned rows: equal cosines and pattern frequencies, different thresholds};
+\draw[arr] (dct) -- (set);
+\draw[arr] (set) -- (eng);
+\draw[arr] (eng) -- (B);
+\draw[arr] (eng.south -| up.north) -- (up);
+\draw[arr] (eng.south -| down.north) -- (down);
+\draw[arr] (up) -- (gap);
+\draw[arr] (gap) -- (rep);
+\draw[arr] (rep) -- node[lab, above] {success} (A);
+\draw[arr] (down.south) -- node[lab, right] {failure} (down.south |- A.north);
+\draw[arr] (conv.south) -- node[lab, right] {necessity} (conv.south |- A.north);
+\draw[arr] (A.south -| C.north) -- node[lab, right] {one row tracked exactly} (C);
+\draw[arr] (A.south -| D.north) -- node[lab, right] {channel lemma (App.~A)} (D);
+\end{tikzpicture}
+\caption{How the results fit together. Theorem~A is proved along three routes: the success route, which alone uses the spectral bound and the reserve repair; the failure route, by a kernel witness; and the converse, which uses only orthogonality. Theorem~B uses no spectral input; its LASSO part needs only the empty-support case of the repair. Theorems~C and~D reuse the routes of Theorem~A for normalized Hadamard matrices; Theorem~D also uses the channel lemma and the separation computations of the appendices.}\label{fig:map}
+\end{figure}
 
 \section{Setting}\label{sec:setting}
 
