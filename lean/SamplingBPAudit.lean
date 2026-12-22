@@ -32,3 +32,15 @@ import SamplingBP
 #print axioms SamplingBP.necessity_bernoulli_rates
 #print axioms SamplingBP.failure_fixedCount_of_not_diffuse
 #print axioms SamplingBP.failure_bernoulli_of_not_diffuse
+#print axioms SamplingBP.sum_fixedCountWeight
+#print axioms SamplingBP.sum_bernoulliWeight
+#print axioms SamplingBP.prob_mem_fixedCount
+#print axioms SamplingBP.prob_mem_bernoulli
+#print axioms SamplingBP.prob_mem_mem_fixedCount
+#print axioms SamplingBP.prob_mem_mem_bernoulli
+#print axioms SamplingBP.prob_bernoulli_card_dev_le
+#print axioms SamplingBP.integrable_gaussianTail
+#print axioms SamplingBP.Delta_nonneg
+#print axioms SamplingBP.Delta_lt_one
+#print axioms SamplingBP.TransformSeq.exists_sizesTendTo
+#print axioms SamplingBP.TransformSeq.diffuse_iff_tendsto_gamma
