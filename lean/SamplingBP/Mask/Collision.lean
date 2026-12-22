@@ -53,6 +53,7 @@ theorem badPart_sum_smul {τ : Type*} (s : Finset τ) (w : τ → ℝ) (p : τ �
 /-- Collision loss of one creation: `E (Bad (X a * Y)) ≤ (D + 1) (E (Bad Y) + E (∂_a Y))`. -/
 theorem energy_badPart_X_mul_le (a : σ) (Y : MvPolynomial σ ℝ) (D : ℕ) (hD : Y.totalDegree ≤ D) :
     energy (badPart (X a * Y)) ≤ (D + 1) * (energy (badPart Y) + energy (pderiv a Y)) := by
+  classical
   rw [energy_badPart, support_X_mul, sum_map, energy_badPart, energy_pderiv, ← sum_add_distrib,
     mul_sum]
   refine sum_le_sum fun α hα => ?_
