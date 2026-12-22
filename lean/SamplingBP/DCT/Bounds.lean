@@ -243,7 +243,7 @@ theorem dct_sum_sq_transpose_attained {n : ℕ} (hn : 3 ≤ n) :
   have hodd : ∀ a : Fin n, x (reflect a) = -x a := fun a => by
     have := a.isLt
     simp only [hx, val_reflect]
-    split_ifs <;> first | omega | norm_num
+    split_ifs <;> first | contradiction | (exfalso; omega) | norm_num
   have hpos : 0 < ∑ a, x a ^ 2 := by
     have h1 : x ⟨1, by omega⟩ ^ 2 = 1 := by
       rw [hx]
