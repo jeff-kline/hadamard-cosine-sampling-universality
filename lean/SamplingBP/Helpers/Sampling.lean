@@ -79,9 +79,10 @@ theorem sum_bernoulli_superset (p : ℝ) (s : Finset (Fin n)) :
 theorem prob_bernoulli_superset (p : ℝ) (s : Finset (Fin n)) :
     prob (bernoulliWeight n p) (fun T => s ⊆ T) = p ^ s.card := by
   classical
+  rw [← sum_bernoulli_superset p s, sum_filter]
   unfold prob
-  rw [← sum_filter]
-  exact sum_bernoulli_superset p s
+  refine sum_congr rfl fun T _ => ?_
+  by_cases h : s ⊆ T <;> simp [h]
 
 /-- Expectation of an indicator is the probability of the event. -/
 theorem sum_mul_indicator (w : Finset (Fin n) → ℝ) (E : Finset (Fin n) → Prop) [DecidablePred E] :
